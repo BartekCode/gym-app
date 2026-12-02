@@ -1,0 +1,73 @@
+package pl.fitness.bootstrap.cli;
+
+import pl.fitness.adapter.cli.in.CliMenu;
+import pl.fitness.adapter.cli.in.ClientCliController;
+import pl.fitness.adapter.cli.in.MembershipCliController;
+import pl.fitness.adapter.cli.out.InMemoryClientRepository;
+import pl.fitness.adapter.security.Pbkdf2PasswordHasher;
+import pl.fitness.application.port.in.ClientUseCase;
+import pl.fitness.application.port.in.MembershipUseCase;
+import pl.fitness.application.port.out.ClientRepository;
+import pl.fitness.application.port.out.PasswordHasher;
+import pl.fitness.application.service.ClientService;
+import pl.fitness.application.service.MembershipService;
+import pl.fitness.domain.model.membership.MembershipPlan;
+import pl.fitness.domain.model.membership.MembershipType;
+
+import java.math.BigDecimal;
+import java.time.Period;
+import java.util.Map;
+import java.util.Scanner;
+
+public class CliConfiguration {
+    private final Scanner scanner = new Scanner(System.in);
+
+    private final ClientRepository clientRepository =
+            new InMemoryClientRepository();
+
+    private final PasswordHasher passwordHasher = new Pbkdf2PasswordHasher();
+
+    private final Map<MembershipType, MembershipPlan> membershipPlans =
+            Map.of(
+                    MembershipType.SINGLE_ENTRY,
+                    new MembershipPlan(
+                            MembershipType.SINGLE_ENTRY,
+                            new BigDecimal("30.00"),
+                            Period.ofDays(1)
+                    ),
+                    MembershipType.MONTHLY,
+                    new MembershipPlan(
+                            MembershipType.MONTHLY,
+                            new BigDecimal("150.00"),
+                            Period.ofMonths(1)
+                    ),
+                    MembershipType.YEARLY,
+                    new MembershipPlan(
+                            MembershipType.YEARLY,
+                            new BigDecimal("1500.00"),
+                            Period.ofYears(1)
+                    )
+            );
+
+    private final MembershipUseCase membershipUseCase =
+            new MembershipService(clientRepository, membershipPlans);
+
+    private final ClientUseCase clientUseCase =
+            new ClientService(clientRepository, passwordHasher);
+
+    private final ClientCliController clientCliController =
+            new ClientCliController(scanner, clientUseCase);
+
+    private final MembershipCliController membershipCliController =
+            new MembershipCliController(scanner, membershipUseCase);
+
+    private final CliMenu cliMenu = new CliMenu(
+            scanner,
+            clientCliController,
+            membershipCliController
+    );
+
+    public CliMenu getCliMenu() {
+        return cliMenu;
+    }
+}
