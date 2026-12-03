@@ -10,7 +10,6 @@ import pl.fitness.domain.model.client.Client;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Locale;
 
 public class ClientService implements ClientUseCase {
 
@@ -30,7 +29,7 @@ public class ClientService implements ClientUseCase {
 
         String email = command.email()
                 .strip()
-                .toLowerCase(Locale.ROOT);
+                .toLowerCase();
 
         if (clientRepository.existsByEmail(email)) {
             throw new IllegalStateException("Klient o podanym adresie email już istnieje");
@@ -99,7 +98,7 @@ public class ClientService implements ClientUseCase {
 
         String email = command.email()
                 .strip()
-                .toLowerCase(Locale.ROOT);
+                .toLowerCase();
 
         boolean emailTaken = clientRepository.findByEmail(email)
                 .filter(existing -> !existing.getId().equals(client.getId()))

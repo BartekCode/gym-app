@@ -8,7 +8,6 @@ import pl.fitness.domain.model.membership.MembershipType;
 import pl.fitness.domain.model.payment.PaymentMethod;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.Scanner;
 
 public class MembershipCliController {
@@ -76,7 +75,7 @@ public class MembershipCliController {
         }
 
         PaymentMethod paymentMethod = PaymentMethod.valueOf(
-                scanner.nextLine().strip().toUpperCase(Locale.ROOT)
+                scanner.nextLine().strip().toUpperCase()
         );
 
         membershipUseCase.extend(clientId, paymentMethod);

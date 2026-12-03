@@ -5,7 +5,10 @@ import pl.fitness.domain.model.client.Client;
 import pl.fitness.domain.model.membership.Membership;
 import pl.fitness.domain.model.payment.Payment;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class InMemoryClientRepository implements ClientRepository {
 
@@ -65,14 +68,14 @@ public class InMemoryClientRepository implements ClientRepository {
     @Override
     public List<Client> search(String query) {
 
-        String value = query.strip().toLowerCase(Locale.ROOT);
+        String value = query.strip().toLowerCase();
 
         return clients.values()
                 .stream()
                 .filter(client ->
-                        client.getFirstName().toLowerCase(Locale.ROOT).contains(value)
-                                || client.getLastName().toLowerCase(Locale.ROOT).contains(value)
-                                || client.getEmail().toLowerCase(Locale.ROOT).contains(value))
+                        client.getFirstName().toLowerCase().contains(value)
+                                || client.getLastName().toLowerCase().contains(value)
+                                || client.getEmail().toLowerCase().contains(value))
                 .toList();
     }
 
