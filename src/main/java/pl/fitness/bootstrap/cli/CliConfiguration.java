@@ -4,10 +4,12 @@ import pl.fitness.adapter.cli.in.CliMenu;
 import pl.fitness.adapter.cli.in.ClientCliController;
 import pl.fitness.adapter.cli.in.MembershipCliController;
 import pl.fitness.adapter.cli.out.InMemoryClientRepository;
+import pl.fitness.adapter.cli.out.InMemoryMembershipRepository;
 import pl.fitness.adapter.security.Pbkdf2PasswordHasher;
 import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.in.MembershipUseCase;
 import pl.fitness.application.port.out.ClientRepository;
+import pl.fitness.application.port.out.MembershipRepository;
 import pl.fitness.application.port.out.PasswordHasher;
 import pl.fitness.application.service.ClientService;
 import pl.fitness.application.service.MembershipService;
@@ -24,6 +26,9 @@ public class CliConfiguration {
 
     private final ClientRepository clientRepository =
             new InMemoryClientRepository();
+
+    private final MembershipRepository membershipRepository =
+            new InMemoryMembershipRepository();
 
     private final PasswordHasher passwordHasher = new Pbkdf2PasswordHasher();
 
@@ -49,11 +54,19 @@ public class CliConfiguration {
                     )
             );
 
-    private final MembershipUseCase membershipUseCase =
-            new MembershipService(clientRepository, membershipPlans);
-
     private final ClientUseCase clientUseCase =
-            new ClientService(clientRepository, passwordHasher);
+            new ClientService(
+                    membershipRepository,
+                    clientRepository,
+                    passwordHasher
+            );
+
+    private final MembershipUseCase membershipUseCase =
+            new MembershipService(
+                    clientRepository,
+                    membershipRepository,
+                    membershipPlans
+            );
 
     private final ClientCliController clientCliController =
             new ClientCliController(scanner, clientUseCase);

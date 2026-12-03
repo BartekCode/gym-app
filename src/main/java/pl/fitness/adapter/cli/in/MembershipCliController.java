@@ -6,7 +6,9 @@ import pl.fitness.application.dto.PurchaseMembership;
 import pl.fitness.application.port.in.MembershipUseCase;
 import pl.fitness.domain.model.membership.MembershipType;
 import pl.fitness.domain.model.payment.PaymentMethod;
+import pl.fitness.domain.model.payment.PaymentStatus;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
 
@@ -24,7 +26,6 @@ public class MembershipCliController {
     }
 
     public void purchase() {
-
         System.out.print("Podaj ID klienta: ");
         Long clientId = Long.parseLong(scanner.nextLine());
 
@@ -56,18 +57,42 @@ public class MembershipCliController {
     }
 
     public void confirmPayment() {
-        System.out.print("Podaj ID klienta: ");
+        Long clientId = readClientId();
 
-        Long clientId = Long.parseLong(scanner.nextLine());
+        PaymentView payment = membershipUseCase
+                .findPaymentsByClientId(clientId)
+                .stream()
+                .filter(p -> p.paymentStatus() == PaymentStatus.PENDING)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Brak oczekującej płatności"));
+
+        System.out.printf("""
+            ===== POTWIERDZENIE PŁATNOŚCI =====
+            ID płatności: %s
+            Kwota do zapłaty: %.2f PLN
+            Metoda płatności: %s
+            Status: %s
+            """,
+                payment.id(),
+                payment.amount(),
+                payment.paymentMethod(),
+                payment.paymentStatus());
+
+        System.out.print("Czy otrzymano pełną kwotę? (T/N): ");
+
+        if (!"T".equalsIgnoreCase(scanner.nextLine().strip())) {
+            System.out.println("Nie potwierdzono płatności");
+            return;
+        }
 
         membershipUseCase.confirmPayment(clientId);
 
-        System.out.println("Potwierdzono płatność. Karnet aktywny.");
+        System.out.println("Potwierdzono i rozliczono płatność");
     }
 
     public void extend() {
         Long clientId = readClientId();
-
         System.out.println("Wybierz metodę płatności:");
 
         for (PaymentMethod method : PaymentMethod.values()) {
@@ -109,7 +134,6 @@ public class MembershipCliController {
     }
 
     public void findMembershipByClientId() {
-
         MembershipDetails membership =
                 membershipUseCase.findMembershipByClientId(readClientId());
 
@@ -135,7 +159,6 @@ public class MembershipCliController {
     }
 
     public void findPaymentsByClientId() {
-
         List<PaymentView> payments =
                 membershipUseCase.findPaymentsByClientId(readClientId());
 
@@ -153,6 +176,44 @@ public class MembershipCliController {
                 payment.paymentMethod(),
                 payment.paymentStatus(),
                 payment.createdAt()
+        ));
+    }
+
+    public void cancelMembership() {
+        BigDecimal refundAmount =
+                membershipUseCase.cancelMembership(readClientId());
+        System.out.println("Karnet został anulowany");
+        System.out.println("Naliczony zwrot: " + refundAmount + " PLN");
+    }
+
+    public void cancelPayment() {
+        membershipUseCase.cancelPayment(readClientId());
+
+        System.out.println("Płatność została anulowana");
+    }
+
+    public void findMembershipHistory() {
+
+        long clientId = readClientId();
+
+        List<MembershipDetails> history =
+                membershipUseCase.findMembershipHistory(clientId);
+
+        if (history.isEmpty()) {
+            System.out.println("Brak historii członkostwa");
+            return;
+        }
+
+        System.out.println("===== HISTORIA CZŁONKOSTWA =====");
+
+        history.forEach(m -> System.out.printf(
+                "%s | %s | %s | %.2f PLN | %s - %s%n",
+                m.id(),
+                m.membershipType(),
+                m.membershipStatus(),
+                m.price(),
+                m.validFrom(),
+                m.validUntil()
         ));
     }
 }

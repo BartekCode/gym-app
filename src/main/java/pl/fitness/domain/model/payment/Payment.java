@@ -1,7 +1,10 @@
 package pl.fitness.domain.model.payment;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 public class Payment {
     private Long id;
@@ -10,6 +13,7 @@ public class Payment {
     private PaymentStatus status;
     private boolean applied;
     private final LocalDateTime createdAt;
+    private BigDecimal refundedAmount;
 
     public Payment(BigDecimal amount, PaymentMethod method, LocalDateTime createdAt) {
         this.amount = amount;
@@ -18,13 +22,18 @@ public class Payment {
         this.status = PaymentStatus.PENDING;
     }
 
-    public Payment(Long id, BigDecimal amount, PaymentMethod method, LocalDateTime createdAt, PaymentStatus status, boolean applied) {
+    public Payment(Long id, BigDecimal amount, PaymentMethod method, LocalDateTime createdAt, PaymentStatus status, boolean applied, BigDecimal refundedAmount) {
         this.amount = amount;
         this.method = method;
         this.createdAt = createdAt;
         this.status = status;
         this.id = id;
         this.applied = applied;
+        this.refundedAmount = refundedAmount;
+    }
+
+    public BigDecimal getRefundedAmount() {
+        return refundedAmount;
     }
 
     public Long getId() {
@@ -62,11 +71,40 @@ public class Payment {
         return status == PaymentStatus.PAID;
     }
 
-    public void refund() {
+    public BigDecimal refund(LocalDate from, LocalDate to, LocalDate now) {
         if (status != PaymentStatus.PAID) {
-            throw new IllegalStateException("Płatność nie została opłacona");
+            throw new IllegalStateException("Można zwrócić tylko opłaconą płatność");
         }
-        this.status = PaymentStatus.REFUNDED;
+
+        long totalDays = ChronoUnit.DAYS.between(from, to);
+
+        if (totalDays <= 0) {
+            throw new IllegalArgumentException("Niepoprawny okres ważności karnetu");
+        }
+
+        long daysLeft = Math.max(0,
+                ChronoUnit.DAYS.between(now, to));
+
+        daysLeft = Math.min(daysLeft, totalDays);
+
+        BigDecimal refundAmount = amount
+                .multiply(BigDecimal.valueOf(daysLeft))
+                .divide(BigDecimal.valueOf(totalDays),
+                        2, RoundingMode.HALF_UP);
+
+        if (refundAmount.signum() > 0) {
+            this.status = PaymentStatus.REFUNDED;
+        }
+        this.refundedAmount = refundAmount;
+        return refundAmount;
+    }
+
+    public void cancel() {
+        if (!isPending()) {
+            throw new IllegalStateException("Można anulować tylko oczekującą płatność");
+        }
+
+        this.status = PaymentStatus.CANCELLED;
     }
 
     public void apply() {

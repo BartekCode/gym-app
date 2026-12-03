@@ -11,21 +11,21 @@ public interface ClientUseCase {
 
     void updateClient(UpdateClient updateClient);
 
-    void activate(Long clientId);
+    void activate(long clientId);
 
-    void block(Long clientId);
+    void block(long clientId);
 
-    void unblock(Long clientId);
+    void unblock(long clientId);
 
-    void deactivate(Long clientId);
+    void deactivate(long clientId);
 
-    boolean canEnter(Long clientId);
+    boolean canEnter(long clientId);
 
     void update(UpdateClient command);
 
     List<ClientDetails> findAll();
 
-    ClientDetails findById(Long clientId);
+    ClientDetails findById(long clientId);
 
     List<ClientDetails> search(String query);
 }

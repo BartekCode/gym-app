@@ -42,6 +42,9 @@ public class CliMenu {
                     case "16" -> membershipController.findAllMembershipPlans();
                     case "17" -> membershipController.findMembershipByClientId();
                     case "18" -> membershipController.findPaymentsByClientId();
+                    case "19" -> membershipController.cancelMembership();
+                    case "20" -> membershipController.cancelPayment();
+                    case "21" -> membershipController.findMembershipHistory();
                     case "0" -> { return; }
                     default -> System.out.println("Niepoprawna opcja");
                 }
@@ -74,6 +77,9 @@ public class CliMenu {
                 16. Wyświetl dostępne plany karnetów
                 17. Pobierz informacje o członkostwie danego klienta
                 18. Zwróć historie płatności klienta
+                19. Anuluj karnet
+                20. Anuluj oczekującą płatność
+                21. Wyświetl historię członkostwa
                 0. Zakończ
 
                 Wybierz opcję:

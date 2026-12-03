@@ -9,7 +9,7 @@ public interface ClientRepository {
 
     Client save(Client client);
 
-    Optional<Client> findById(Long id);
+    Optional<Client> findById(long id);
 
     Optional<Client> findByEmail(String email);
 

@@ -3,13 +3,17 @@ package pl.fitness.domain.model.membership;
 import pl.fitness.domain.model.payment.Payment;
 import pl.fitness.domain.model.payment.PaymentMethod;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Membership {
+    private final Long id;
+    private final Long clientId;
     private final MembershipPlan membershipPlan;
     private MembershipStatus membershipStatus;
     private LocalDate validFrom;
@@ -17,20 +21,32 @@ public class Membership {
     private final List<Payment> payments;
     private LocalDate suspendedAt;
 
-    public Membership(MembershipPlan membershipPlan) {
+    public Membership(Long clientId, MembershipPlan membershipPlan) {
+        this.id = null;
+        this.clientId = clientId;
         this.membershipPlan = membershipPlan;
         this.membershipStatus = MembershipStatus.PENDING;
         this.payments = new ArrayList<>();
     }
 
-    public Membership(MembershipPlan membershipPlan, MembershipStatus membershipStatus, LocalDate validFrom, LocalDate validUntil, List<Payment> payments, LocalDate suspendedAt) {
+    public Membership(Long id, Long clientId, MembershipPlan membershipPlan, MembershipStatus membershipStatus, LocalDate validFrom, LocalDate validUntil, List<Payment> payments, LocalDate suspendedAt) {
+        this.id = id;
+        this.clientId = clientId;
         this.membershipPlan = membershipPlan;
         this.membershipStatus = membershipStatus;
         this.validFrom = validFrom;
         this.validUntil = validUntil;
-        this.payments = payments;
+        this.payments = new ArrayList<>(payments);
         this.suspendedAt = suspendedAt;
 
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getClientId() {
+        return clientId;
     }
 
     public LocalDate getSuspendedAt() {
@@ -100,11 +116,26 @@ public class Membership {
         this.membershipStatus = MembershipStatus.SUSPENDED;
     }
 
-    public void cancel() {
-        if (isValid(LocalDate.now())) {
-            //TODO refund jezeli sie nalezy
+    public BigDecimal cancel() {
+
+        if (membershipStatus == MembershipStatus.CANCELLED) {
+            throw new IllegalStateException(
+                    "Karnet został już anulowany");
         }
+
+        BigDecimal refundAmount = payments.stream()
+                .filter(Payment::isPaid)
+                .max(Comparator.comparing(Payment::getCreatedAt))
+                .map(p -> p.refund(this.validFrom, this.validUntil, LocalDate.now()))
+                .orElse(BigDecimal.ZERO);
+
+        payments.stream()
+                .filter(Payment::isPending)
+                .forEach(Payment::cancel);
+
         this.membershipStatus = MembershipStatus.CANCELLED;
+        this.suspendedAt = null;
+        return refundAmount;
     }
 
     private void extend(Payment payment, LocalDate date) {
@@ -166,7 +197,6 @@ public class Membership {
     }
 
     public void confirmPayment(LocalDate date) {
-
         if (membershipStatus != MembershipStatus.PENDING
                 && membershipStatus != MembershipStatus.ACTIVE) {
             throw new IllegalStateException("Nie można potwierdzić płatności");
@@ -187,13 +217,25 @@ public class Membership {
         }
     }
 
+    public void cancelPayment() {
+        if (membershipStatus != MembershipStatus.ACTIVE) {
+            throw new IllegalStateException("Można anulować tylko płatność za przedłużenie karnetu");
+        }
+
+        Payment payment = payments.stream()
+                .filter(Payment::isPending)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("Brak oczekującej płatności"));
+
+        payment.cancel();
+    }
+
     public void requestExtension(
             PaymentMethod paymentMethod,
             LocalDateTime date) {
 
         if (membershipStatus != MembershipStatus.ACTIVE) {
-            throw new IllegalStateException(
-                    "Nie można przedłużyć karnetu");
+            throw new IllegalStateException("Nie można przedłużyć karnetu");
         }
 
         createPayment(paymentMethod, date);

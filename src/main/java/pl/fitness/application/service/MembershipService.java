@@ -6,12 +6,16 @@ import pl.fitness.application.dto.PaymentView;
 import pl.fitness.application.dto.PurchaseMembership;
 import pl.fitness.application.port.in.MembershipUseCase;
 import pl.fitness.application.port.out.ClientRepository;
+import pl.fitness.application.port.out.MembershipRepository;
 import pl.fitness.domain.model.client.Client;
+import pl.fitness.domain.model.client.ClientStatus;
 import pl.fitness.domain.model.membership.Membership;
 import pl.fitness.domain.model.membership.MembershipPlan;
 import pl.fitness.domain.model.membership.MembershipType;
+import pl.fitness.domain.model.payment.Payment;
 import pl.fitness.domain.model.payment.PaymentMethod;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -20,23 +24,32 @@ import java.util.Map;
 public class MembershipService implements MembershipUseCase {
 
     private final ClientRepository clientRepository;
+    private final MembershipRepository membershipRepository;
     private final Map<MembershipType, MembershipPlan> membershipPlans;
     private static final String CLIENT_NOT_EXISTS = "Klient nie istnieje";
 
     public MembershipService(
-            ClientRepository clientRepository,
+            ClientRepository clientRepository, MembershipRepository membershipRepository,
             Map<MembershipType, MembershipPlan> membershipPlans) {
 
         this.clientRepository = clientRepository;
+        this.membershipRepository = membershipRepository;
         this.membershipPlans = Map.copyOf(membershipPlans);
     }
 
     @Override
     public void purchase(PurchaseMembership command) {
+        Client client = findClient(command.clientId());
 
-        Client client = clientRepository
-                .findById(command.clientId())
-                .orElseThrow(() -> new IllegalArgumentException(CLIENT_NOT_EXISTS));
+        if (!client.isActive()) {
+            throw new IllegalStateException("Przed zakupem karnetu należy aktywować konto klienta");
+        }
+
+        if (membershipRepository
+                .findCurrentByClientId(client.getId())
+                .isPresent()) {
+            throw new IllegalStateException("Klient posiada już członkostwo");
+        }
 
         MembershipPlan plan = membershipPlans.get(command.membershipType());
 
@@ -44,63 +57,53 @@ public class MembershipService implements MembershipUseCase {
             throw new IllegalArgumentException("Wybrany plan nie istnieje");
         }
 
-        Membership membership = new Membership(plan);
+        Membership membership = new Membership(client.getId(), plan);
 
         membership.createPayment(
                 command.paymentMethod(),
                 LocalDateTime.now()
         );
 
-        client.assignMembership(membership);
-
-        clientRepository.save(client);
+        membershipRepository.save(membership);
     }
 
     @Override
-    public void confirmPayment(Long clientId) {
-
-        Client client = clientRepository.findById(clientId)
-                .orElseThrow(() -> new IllegalArgumentException(CLIENT_NOT_EXISTS));
-
-        Membership membership = client.getMembership();
-
-        if (membership == null) {
-            throw new IllegalStateException("Klient nie posiada karnetu");
-        }
+    public void confirmPayment(long clientId) {
+        Membership membership = getMembership(clientId);
 
         membership.confirmPayment(LocalDate.now());
 
-        clientRepository.save(client);
+        membershipRepository.save(membership);
     }
 
     @Override
-    public void extend(Long clientId, PaymentMethod paymentMethod) {
-        Client client = findClient(clientId);
+    public void extend(long clientId, PaymentMethod paymentMethod) {
+        Membership membership = getMembership(clientId);
 
-        getMembership(client).requestExtension(
+        membership.requestExtension(
                 paymentMethod,
                 LocalDateTime.now()
         );
 
-        clientRepository.save(client);
+        membershipRepository.save(membership);
     }
 
     @Override
-    public void suspend(Long clientId) {
-        Client client = findClient(clientId);
+    public void suspend(long clientId) {
+        Membership membership = getMembership(clientId);
 
-        getMembership(client).suspend(LocalDate.now());
+        membership.suspend(LocalDate.now());
 
-        clientRepository.save(client);
+        membershipRepository.save(membership);
     }
 
     @Override
-    public void resume(Long clientId) {
-        Client client = findClient(clientId);
+    public void resume(long clientId) {
+        Membership membership = getMembership(clientId);
 
-        getMembership(client).resume(LocalDate.now());
+        membership.resume(LocalDate.now());
 
-        clientRepository.save(client);
+        membershipRepository.save(membership);
     }
 
     public List<MembershipView> findAllMembershipPlans() {
@@ -115,22 +118,39 @@ public class MembershipService implements MembershipUseCase {
                 .orElseThrow(() -> new IllegalArgumentException(CLIENT_NOT_EXISTS));
     }
 
-    private Membership getMembership(Client client) {
-        if (client.getMembership() == null) {
-            throw new IllegalStateException(
-                    "Klient nie posiada karnetu");
-        }
-
-        return client.getMembership();
+    private Membership getMembership(Long clientId) {
+        return membershipRepository.findCurrentByClientId(clientId)
+                .orElseThrow(() -> new IllegalStateException("Klient nie posiada aktualnego karnetu"));
     }
 
     @Override
     public MembershipDetails findMembershipByClientId(long clientId) {
+        return toMembershipDetails(getMembership(clientId));
+    }
 
-        Client client = findClient(clientId);
-        Membership membership = getMembership(client);
+    @Override
+    public List<MembershipDetails> findMembershipHistory(long clientId) {
+        findClient(clientId);
 
+        return membershipRepository.findAllByClientId(clientId)
+                .stream()
+                .map(this::toMembershipDetails)
+                .toList();
+    }
+
+    @Override
+    public List<PaymentView> findPaymentsByMembershipId(long membershipId) {
+        return membershipRepository.findById(membershipId)
+                .orElseThrow(() -> new IllegalArgumentException("Karnet nie istnieje"))
+                .getPayments()
+                .stream()
+                .map(this::toPaymentView)
+                .toList();
+    }
+
+    private MembershipDetails toMembershipDetails(Membership membership) {
         return new MembershipDetails(
+                membership.getId(),
                 membership.getMembershipPlan().membershipType(),
                 membership.getMembershipStatus(),
                 membership.getMembershipPlan().price(),
@@ -141,14 +161,43 @@ public class MembershipService implements MembershipUseCase {
         );
     }
 
+
     @Override
     public List<PaymentView> findPaymentsByClientId(long clientId) {
-
-        Client client = findClient(clientId);
-
-        return client.getMembership().getPayments()
+        return membershipRepository.findAllByClientId(clientId)
                 .stream()
-                .map(p -> new PaymentView(p.getId(), p.getAmount(), p.getMethod(), p.getStatus(), p.getCreatedAt()))
+                .flatMap(m -> m.getPayments().stream())
+                .map(this::toPaymentView
+                )
                 .toList();
+    }
+    @Override
+    public BigDecimal cancelMembership(long clientId) {
+        Membership membership = getMembership(clientId);
+
+        BigDecimal refundAmount = membership.cancel();
+
+        membershipRepository.save(membership);
+
+        return refundAmount;
+    }
+
+    @Override
+    public void cancelPayment(long clientId) {
+        Membership membership = getMembership(clientId);
+
+        membership.cancelPayment();
+
+        membershipRepository.save(membership);
+    }
+
+    private PaymentView toPaymentView(Payment p) {
+        return new PaymentView(
+                p.getId(),
+                p.getAmount(),
+                p.getMethod(),
+                p.getStatus(),
+                p.getCreatedAt()
+        );
     }
 }
