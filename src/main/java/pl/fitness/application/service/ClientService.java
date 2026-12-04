@@ -79,7 +79,7 @@ public class ClientService implements ClientUseCase {
                 .toLowerCase();
 
         boolean emailTaken = clientRepository.findByEmail(email)
-                .filter(existing -> !existing.getId().equals(client.getId()))
+                .filter(existing -> !existing.equals(client))
                 .isPresent();
 
         if (emailTaken) {

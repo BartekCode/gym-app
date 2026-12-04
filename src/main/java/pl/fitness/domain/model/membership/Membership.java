@@ -79,7 +79,7 @@ public class Membership {
     }
 
     public List<Payment> getPayments() {
-        return payments;
+        return List.copyOf(payments);
     }
 
     private void activate(LocalDate date) {

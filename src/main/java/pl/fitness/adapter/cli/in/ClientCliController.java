@@ -112,13 +112,6 @@ public class ClientCliController {
     }
 
     private void printClient(ClientDetails client) {
-        System.out.printf(
-                "%d | %s %s | %s | %s%n",
-                client.id(),
-                client.firstName(),
-                client.lastName(),
-                client.email(),
-                client.clientStatus()
-        );
+        System.out.println(client);
     }
 }

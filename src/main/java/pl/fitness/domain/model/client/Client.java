@@ -2,6 +2,8 @@ package pl.fitness.domain.model.client;
 
 import pl.fitness.domain.model.Person;
 
+import java.util.Objects;
+
 public class Client extends Person {
     private Long id;
     private ClientStatus clientStatus;
@@ -49,4 +51,27 @@ public class Client extends Person {
         return this.clientStatus == ClientStatus.ACTIVE;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof Client)) {
+            return false;
+        }
+
+        Client client = (Client) obj;
+
+        return id != null && id.equals(client.id);
+    }
+
+    @Override
+    public int hashCode() {
+        if (id == null) {
+            return 0;
+        }
+
+        return id.hashCode();
+    }
 }

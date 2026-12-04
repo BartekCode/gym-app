@@ -12,4 +12,17 @@ public record PaymentView(
         PaymentMethod paymentMethod,
         PaymentStatus paymentStatus,
         LocalDateTime createdAt
-) {}
+) {
+
+    @Override
+    public String toString() {
+        return String.format(
+                "%s | %.2f PLN | %s | %s | %s",
+                id,
+                amount,
+                paymentMethod,
+                paymentStatus,
+                createdAt
+        );
+    }
+}

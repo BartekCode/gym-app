@@ -1,7 +1,7 @@
 package pl.fitness.application.service;
 
 import pl.fitness.application.dto.MembershipDetails;
-import pl.fitness.application.dto.MembershipView;
+import pl.fitness.application.dto.MembershipPlanView;
 import pl.fitness.application.dto.PaymentView;
 import pl.fitness.application.dto.PurchaseMembership;
 import pl.fitness.application.port.in.MembershipUseCase;
@@ -101,10 +101,10 @@ public class MembershipService implements MembershipUseCase {
         membershipRepository.save(membership);
     }
 
-    public List<MembershipView> findAllMembershipPlans() {
+    public List<MembershipPlanView> findAllMembershipPlans() {
         return membershipPlans.values()
                 .stream()
-                .map(plan -> new MembershipView(plan.membershipType(), plan.price(), plan.duration()))
+                .map(plan -> new MembershipPlanView(plan.membershipType(), plan.price(), plan.duration()))
                 .toList();
     }
 

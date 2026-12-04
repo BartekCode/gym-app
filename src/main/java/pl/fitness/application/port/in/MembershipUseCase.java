@@ -1,7 +1,7 @@
 package pl.fitness.application.port.in;
 
 import pl.fitness.application.dto.MembershipDetails;
-import pl.fitness.application.dto.MembershipView;
+import pl.fitness.application.dto.MembershipPlanView;
 import pl.fitness.application.dto.PaymentView;
 import pl.fitness.application.dto.PurchaseMembership;
 import pl.fitness.domain.model.payment.PaymentMethod;
@@ -15,7 +15,7 @@ public interface MembershipUseCase {
     void extend(long clientId, PaymentMethod paymentMethod);
     void suspend(long clientId);
     void resume(long clientId);
-    List<MembershipView> findAllMembershipPlans();
+    List<MembershipPlanView> findAllMembershipPlans();
     MembershipDetails findMembershipByClientId(long clientId);
     List<PaymentView> findPaymentsByClientId(long clientId);
     BigDecimal cancelMembership(long clientId);

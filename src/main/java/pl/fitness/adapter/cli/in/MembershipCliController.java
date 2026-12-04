@@ -120,12 +120,7 @@ public class MembershipCliController {
 
     public void findAllMembershipPlans() {
         membershipUseCase.findAllMembershipPlans()
-                .forEach(plan -> System.out.printf(
-                        "%s | %s PLN | %s%n",
-                        plan.membershipType(),
-                        plan.price(),
-                        plan.duration()
-                ));
+                .forEach(plan -> System.out.println(plan));
     }
 
     public void findMembershipByClientId() {
@@ -133,27 +128,8 @@ public class MembershipCliController {
     }
 
     public void findMembershipByClientId(long clientId) {
-        MembershipDetails membership =
-                membershipUseCase.findMembershipByClientId(clientId);
-
-        System.out.printf("""
-            ===== SZCZEGÓŁY KARNETU =====
-            Rodzaj: %s
-            Status: %s
-            Cena: %s PLN
-            Ważny od: %s
-            Ważny do: %s
-            Zamrożony od: %s
-            Czy ważny: %s
-            %n""",
-                membership.membershipType(),
-                membership.membershipStatus(),
-                membership.price(),
-                membership.validFrom(),
-                membership.validUntil(),
-                membership.suspendedAt() == null ? "-" : membership.suspendedAt(),
-                membership.valid() ? "TAK" : "NIE"
-        );
+        MembershipDetails membership = membershipUseCase.findMembershipByClientId(clientId);
+        System.out.println(membership);
     }
 
     public void findPaymentsByClientId() {
@@ -171,14 +147,7 @@ public class MembershipCliController {
 
         System.out.println("===== HISTORIA PŁATNOŚCI =====");
 
-        payments.forEach(payment -> System.out.printf(
-                "%s | %s PLN | %s | %s | %s%n",
-                payment.id(),
-                payment.amount(),
-                payment.paymentMethod(),
-                payment.paymentStatus(),
-                payment.createdAt()
-        ));
+        payments.forEach(payment -> System.out.println(payment));
     }
 
     public void cancelMembership(long clientId) {
@@ -205,15 +174,8 @@ public class MembershipCliController {
         }
 
         System.out.println("===== HISTORIA CZŁONKOSTWA =====");
-        history.forEach(m -> System.out.printf(
-                "%s | %s | %s | %.2f PLN | %s - %s%n",
-                m.id(),
-                m.membershipType(),
-                m.membershipStatus(),
-                m.price(),
-                m.validFrom(),
-                m.validUntil()
-        ));
+        history
+                .forEach(m -> System.out.println(m));
     }
 
     public void findPaymentsByMembershipId() {
@@ -221,13 +183,6 @@ public class MembershipCliController {
         long membershipId = Long.parseLong(scanner.nextLine().strip());
 
         membershipUseCase.findPaymentsByMembershipId(membershipId)
-                .forEach(payment -> System.out.printf(
-                        "%s | %.2f PLN | %s | %s | %s%n",
-                        payment.id(),
-                        payment.amount(),
-                        payment.paymentMethod(),
-                        payment.paymentStatus(),
-                        payment.createdAt()
-                ));
+                .forEach(payment -> System.out.println(payment));
     }
 }

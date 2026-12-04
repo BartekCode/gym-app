@@ -8,4 +8,13 @@ public record ClientDetails(
         String lastName,
         String email,
         ClientStatus clientStatus
-) {}
+) {
+
+    @Override
+    public String toString() {
+        return id + " | "
+                + firstName + " " + lastName + " | "
+                + email + " | "
+                + clientStatus;
+    }
+}

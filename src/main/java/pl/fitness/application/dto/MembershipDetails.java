@@ -15,4 +15,27 @@ public record MembershipDetails(
         LocalDate validUntil,
         LocalDate suspendedAt,
         boolean valid
-) {}
+) {
+
+    @Override
+    public String toString() {
+        return String.format("""
+            ===== SZCZEGÓŁY KARNETU =====
+            Rodzaj: %s
+            Status: %s
+            Cena: %s PLN
+            Ważny od: %s
+            Ważny do: %s
+            Zamrożony od: %s
+            Czy ważny: %s
+            """,
+                membershipType,
+                membershipStatus,
+                price,
+                validFrom,
+                validUntil,
+                suspendedAt == null ? "-" : suspendedAt,
+                valid ? "TAK" : "NIE"
+        );
+    }
+}
