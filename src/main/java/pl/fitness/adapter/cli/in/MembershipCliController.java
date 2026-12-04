@@ -177,12 +177,4 @@ public class MembershipCliController {
         history
                 .forEach(m -> System.out.println(m));
     }
-
-    public void findPaymentsByMembershipId() {
-        System.out.print("Podaj ID karnetu: ");
-        long membershipId = Long.parseLong(scanner.nextLine().strip());
-
-        membershipUseCase.findPaymentsByMembershipId(membershipId)
-                .forEach(payment -> System.out.println(payment));
-    }
 }

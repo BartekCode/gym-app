@@ -27,8 +27,7 @@ public class EmployeeMenu extends Menu {
             "13. Wyświetl karnet klienta",
             "14. Wyświetl historię członkostwa",
             "15. Wyświetl historię płatności klienta",
-            "16. Wyświetl płatności konkretnego karnetu",
-            "17. Wyświetl historię wizyt klienta",
+            "16. Wyświetl historię wizyt klienta",
             "0. Wyloguj się"
     };
 
@@ -79,8 +78,7 @@ public class EmployeeMenu extends Menu {
             case "13" -> membershipController.findMembershipByClientId();
             case "14" -> membershipController.findMembershipHistory();
             case "15" -> membershipController.findPaymentsByClientId();
-            case "16" -> membershipController.findPaymentsByMembershipId();
-            case "17" -> accessController.findAccessHistory();
+            case "16" -> accessController.findAccessHistory();
             default -> System.out.println("Niepoprawna opcja");
         }
     }

@@ -21,5 +21,4 @@ public interface MembershipUseCase {
     BigDecimal cancelMembership(long clientId);
     void cancelPayment(long clientId);
     List<MembershipDetails> findMembershipHistory(long clientId);
-    List<PaymentView> findPaymentsByMembershipId(long membershipId);
 }

@@ -11,7 +11,6 @@ import pl.fitness.domain.exception.ClientNotFoundException;
 import pl.fitness.domain.model.client.Client;
 import pl.fitness.domain.model.membership.Membership;
 import pl.fitness.domain.model.membership.MembershipPlan;
-import pl.fitness.domain.model.membership.MembershipStatus;
 import pl.fitness.domain.model.membership.MembershipType;
 import pl.fitness.domain.model.payment.Payment;
 import pl.fitness.domain.model.payment.PaymentMethod;
@@ -102,75 +101,6 @@ public class MembershipService implements MembershipUseCase {
         membershipRepository.save(membership);
     }
 
-    public List<MembershipPlanView> findAllMembershipPlans() {
-        return membershipPlans.values()
-                .stream()
-                .map(plan -> new MembershipPlanView(plan.membershipType(), plan.price(), plan.duration()))
-                .toList();
-    }
-
-    private Client findClient(Long clientId) {
-        return clientRepository.findById(clientId)
-                .orElseThrow(() -> new ClientNotFoundException());
-    }
-
-    private Membership getMembership(Long clientId) {
-        return membershipRepository.findCurrentByClientId(clientId)
-                .orElseThrow(() -> new IllegalStateException("Klient nie posiada aktualnego karnetu"));
-    }
-
-    @Override
-    public MembershipDetails findMembershipByClientId(long clientId) {
-        return toMembershipDetails(getMembership(clientId));
-    }
-
-    @Override
-    public List<MembershipDetails> findMembershipHistory(long clientId) {
-        findClient(clientId);
-
-        return membershipRepository.findAllByClientId(clientId)
-                .stream()
-                .map(membership -> toMembershipDetails(membership))
-                .toList();
-    }
-
-    @Override
-    public List<PaymentView> findPaymentsByMembershipId(long membershipId) {
-        return membershipRepository.findById(membershipId)
-                .orElseThrow(() -> new IllegalArgumentException("Karnet nie istnieje"))
-                .getPayments()
-                .stream()
-                .map(payment -> toPaymentView(payment))
-                .toList();
-    }
-
-    private MembershipDetails toMembershipDetails(Membership membership) {
-        return new MembershipDetails(
-                membership.getId(),
-                membership.getMembershipPlan().membershipType(),
-                membership.getMembershipStatus(),
-                membership.getMembershipPlan().price(),
-                membership.getValidFrom(),
-                membership.getValidUntil(),
-                membership.getSuspendedAt(),
-                membership.isValid(LocalDate.now())
-        );
-    }
-
-
-    @Override
-    public List<PaymentView> findPaymentsByClientId(long clientId) {
-        List<PaymentView> payments = new ArrayList<>();
-
-        for (Membership membership : membershipRepository.findAllByClientId(clientId)) {
-            for (Payment payment : membership.getPayments()) {
-                payments.add(toPaymentView(payment));
-            }
-        }
-
-        return payments;
-    }
-
     @Override
     public BigDecimal cancelMembership(long clientId) {
         Membership membership = getMembership(clientId);
@@ -191,13 +121,72 @@ public class MembershipService implements MembershipUseCase {
         membershipRepository.save(membership);
     }
 
-    private PaymentView toPaymentView(Payment p) {
+    public List<MembershipPlanView> findAllMembershipPlans() {
+        return membershipPlans.values()
+                .stream()
+                .map(plan -> new MembershipPlanView(plan.membershipType(), plan.price(), plan.duration()))
+                .toList();
+    }
+
+    @Override
+    public MembershipDetails findMembershipByClientId(long clientId) {
+        return toMembershipDetails(getMembership(clientId));
+    }
+
+    @Override
+    public List<MembershipDetails> findMembershipHistory(long clientId) {
+        findClient(clientId);
+
+        return membershipRepository.findAllByClientId(clientId)
+                .stream()
+                .map(membership -> toMembershipDetails(membership))
+                .toList();
+    }
+
+
+    @Override
+    public List<PaymentView> findPaymentsByClientId(long clientId) {
+        List<PaymentView> payments = new ArrayList<>();
+
+        for (Membership membership : membershipRepository.findAllByClientId(clientId)) {
+            for (Payment payment : membership.getPayments()) {
+                payments.add(toPaymentView(payment));
+            }
+        }
+
+        return payments;
+    }
+
+    private Client findClient(Long clientId) {
+        return clientRepository.findById(clientId)
+                .orElseThrow(() -> new ClientNotFoundException());
+    }
+
+    private Membership getMembership(Long clientId) {
+        return membershipRepository.findCurrentByClientId(clientId)
+                .orElseThrow(() -> new IllegalStateException("Klient nie posiada aktualnego karnetu"));
+    }
+
+    private PaymentView toPaymentView(Payment payment) {
         return new PaymentView(
-                p.getId(),
-                p.getAmount(),
-                p.getMethod(),
-                p.getStatus(),
-                p.getCreatedAt()
+                payment.getId(),
+                payment.getAmount(),
+                payment.getMethod(),
+                payment.getStatus(),
+                payment.getCreatedAt()
+        );
+    }
+
+    private MembershipDetails toMembershipDetails(Membership membership) {
+        return new MembershipDetails(
+                membership.getId(),
+                membership.getMembershipPlan().membershipType(),
+                membership.getMembershipStatus(),
+                membership.getMembershipPlan().price(),
+                membership.getValidFrom(),
+                membership.getValidUntil(),
+                membership.getSuspendedAt(),
+                membership.isValid(LocalDate.now())
         );
     }
 }
