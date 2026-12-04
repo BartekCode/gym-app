@@ -105,8 +105,7 @@ public class Membership {
 
     public void suspend(LocalDate date) {
         if (isSingleEntry()) {
-            throw new IllegalStateException(
-                    "Operacja niedostępna dla karnetu jednorazowego");
+            throw new IllegalStateException("Operacja niedostępna dla karnetu jednorazowego");
         }
 
         if (!isValid(date)) {
@@ -133,7 +132,11 @@ public class Membership {
         BigDecimal refundAmount = payments.stream()
                 .filter(Payment::isPaid)
                 .max(Comparator.comparing(Payment::getCreatedAt))
-                .map(p -> p.refund(this.validFrom, this.validUntil, LocalDate.now()))
+                .map(p -> p.refund(
+                        validUntil.minus(membershipPlan.duration()),
+                        validUntil,
+                        LocalDate.now()
+                ))
                 .orElse(BigDecimal.ZERO);
 
         payments.stream()
