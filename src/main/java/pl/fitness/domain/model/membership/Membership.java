@@ -104,6 +104,11 @@ public class Membership {
     }
 
     public void suspend(LocalDate date) {
+        if (isSingleEntry()) {
+            throw new IllegalStateException(
+                    "Operacja niedostępna dla karnetu jednorazowego");
+        }
+
         if (!isValid(date)) {
             throw new IllegalStateException("Można zawiesić tylko ważny karnet");
         }
@@ -117,10 +122,12 @@ public class Membership {
     }
 
     public BigDecimal cancel() {
+        if (membershipStatus == MembershipStatus.USED) {
+            throw new IllegalStateException("Nie można anulować wykorzystanego karnetu");
+        }
 
         if (membershipStatus == MembershipStatus.CANCELLED) {
-            throw new IllegalStateException(
-                    "Karnet został już anulowany");
+            throw new IllegalStateException("Karnet został już anulowany");
         }
 
         BigDecimal refundAmount = payments.stream()
@@ -139,6 +146,11 @@ public class Membership {
     }
 
     private void extend(Payment payment, LocalDate date) {
+        if (isSingleEntry()) {
+            throw new IllegalStateException(
+                    "Operacja niedostępna dla karnetu jednorazowego");
+        }
+
         if (!payments.contains(payment)) {
             throw new IllegalArgumentException("Płatność nie należy do członkostwa");
         }
@@ -234,11 +246,30 @@ public class Membership {
             PaymentMethod paymentMethod,
             LocalDateTime date) {
 
+        if (isSingleEntry()) {
+            throw new IllegalStateException("Operacja niedostępna dla karnetu jednorazowego");
+        }
+
         if (membershipStatus != MembershipStatus.ACTIVE) {
             throw new IllegalStateException("Nie można przedłużyć karnetu");
         }
 
         createPayment(paymentMethod, date);
+    }
+
+    public boolean isSingleEntry() {
+        return membershipPlan.membershipType()
+                == MembershipType.SINGLE_ENTRY;
+    }
+
+    public void consumeEntry(LocalDate date) {
+        if (!isValid(date)) {
+            throw new IllegalStateException("Karnet nie jest ważny");
+        }
+
+        if (isSingleEntry()) {
+            this.membershipStatus = MembershipStatus.USED;
+        }
     }
 
 }

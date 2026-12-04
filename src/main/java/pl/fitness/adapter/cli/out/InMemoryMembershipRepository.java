@@ -5,10 +5,7 @@ import pl.fitness.domain.model.membership.Membership;
 import pl.fitness.domain.model.membership.MembershipStatus;
 import pl.fitness.domain.model.payment.Payment;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class InMemoryMembershipRepository implements MembershipRepository {
     private final Map<Long, Membership> memberships = new HashMap<>();
@@ -54,8 +51,11 @@ public class InMemoryMembershipRepository implements MembershipRepository {
                 .filter(m -> m.getClientId() == clientId)
                 .filter(m -> m.getMembershipStatus()
                         != MembershipStatus.CANCELLED)
-                .findFirst();
+                .filter(m -> m.getMembershipStatus()
+                        != MembershipStatus.USED)
+                .max(Comparator.comparing(Membership::getId));
     }
+
     @Override
     public List<Membership> findAllByClientId(long clientId) {
         return memberships.values()

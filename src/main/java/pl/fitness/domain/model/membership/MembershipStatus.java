@@ -4,5 +4,6 @@ public enum MembershipStatus {
     PENDING,
     ACTIVE,
     SUSPENDED,
-    CANCELLED
+    CANCELLED,
+    USED
 }
