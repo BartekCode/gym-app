@@ -11,6 +11,27 @@ public class EmployeeMenu extends Menu {
     private final MembershipCliController membershipController;
     private final AccessCliController accessController;
 
+    private static final String[] OPTIONS = {
+            "1. Zarejestruj klienta",
+            "2. Aktywuj klienta",
+            "3. Zablokuj klienta",
+            "4. Odblokuj klienta",
+            "5. Dezaktywuj klienta",
+            "6. Aktualizuj dane klienta",
+            "7. Wyświetl wszystkich klientów",
+            "8. Wyświetl klienta po ID",
+            "9. Wyszukaj klienta",
+            "10. Potwierdź płatność",
+            "11. Sprawdź dostęp klienta",
+            "12. Zarejestruj wejście na siłownię",
+            "13. Wyświetl karnet klienta",
+            "14. Wyświetl historię członkostwa",
+            "15. Wyświetl historię płatności klienta",
+            "16. Wyświetl płatności konkretnego karnetu",
+            "17. Wyświetl historię wizyt klienta",
+            "0. Wyloguj się"
+    };
+
     public EmployeeMenu(
             Scanner scanner,
             Employee employee,
@@ -27,33 +48,17 @@ public class EmployeeMenu extends Menu {
 
     @Override
     protected void printMenu() {
-        System.out.println(String.format("""
+        System.out.println();
+        System.out.println("===== FITNESS SYSTEM =====");
+        System.out.println("===== PANEL PRACOWNIKA ===");
+        System.out.println("Witaj, " + employee.getFirstName() + "!");
 
-                ===== FITNESS SYSTEM =====
-                ===== PANEL PRACOWNIKA ===
-                Witaj, %s!
+        for (String option : OPTIONS) {
+            System.out.println(option);
+        }
 
-                1. Zarejestruj klienta
-                2. Aktywuj klienta
-                3. Zablokuj klienta
-                4. Odblokuj klienta
-                5. Dezaktywuj klienta
-                6. Aktualizuj dane klienta
-                7. Wyświetl wszystkich klientów
-                8. Wyświetl klienta po ID
-                9. Wyszukaj klienta
-                10. Potwierdź płatność
-                11. Sprawdź dostęp klienta
-                12. Zarejestruj wejście na siłownię
-                13. Wyświetl karnet klienta
-                14. Wyświetl historię członkostwa
-                15. Wyświetl historię płatności klienta
-                16. Wyświetl płatności konkretnego karnetu
-                17. Wyświetl historię wizyt klienta
-                0. Wyloguj się
-
-                Wybierz opcję:
-                """, employee.getFirstName()));
+        System.out.println();
+        System.out.println("Wybierz opcję:");
     }
 
     @Override

@@ -5,6 +5,7 @@ import pl.fitness.application.dto.RegisterClient;
 import pl.fitness.application.dto.UpdateClient;
 import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.out.ClientRepository;
+import pl.fitness.domain.exception.ClientNotFoundException;
 import pl.fitness.domain.model.client.Client;
 
 import java.util.List;
@@ -68,7 +69,7 @@ public class ClientService implements ClientUseCase {
 
     private Client findClient(Long clientId) {
         return clientRepository.findById(clientId)
-                .orElseThrow(() -> new IllegalArgumentException("Klient nie istnieje"));
+                .orElseThrow(() -> new ClientNotFoundException());
     }
 
     @Override

@@ -4,12 +4,14 @@ import pl.fitness.application.dto.RegisterClient;
 import pl.fitness.application.dto.RegisterEmployee;
 import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.in.EmployeeUseCase;
+import pl.fitness.domain.model.client.Client;
+import pl.fitness.domain.model.client.ClientStatus;
 
 public abstract class DemoData {
     private static final String TEST_CLIENT_PASSWORD = "test123";
     private static final String TEST_EMPLOYEE_PASSWORD = "employee123";
 
-    public static void registerClients(ClientUseCase clientService){
+    public static void registerClients(ClientUseCase clientService) {
         long client1 = clientService.register(new RegisterClient(
                 "Adam", "Nowak",
                 "adam@fitness.test", TEST_CLIENT_PASSWORD
@@ -37,7 +39,7 @@ public abstract class DemoData {
         clientService.block(client4);
     }
 
-    public static void registerEmployees(EmployeeUseCase employeeService){
+    public static void registerEmployees(EmployeeUseCase employeeService) {
 
         employeeService.register(new RegisterEmployee(
                 "Dawid", "Tur",
@@ -48,5 +50,21 @@ public abstract class DemoData {
                 "Jan", "Kowalski",
                 "jan@fitness.test", TEST_EMPLOYEE_PASSWORD
         ));
+    }
+
+    public static void verifyEquality() {
+        Client client1 = new Client(
+                "Adam", "Nowak", "adam@fitness.test",
+                TEST_CLIENT_PASSWORD, 1L, ClientStatus.ACTIVE
+        );
+
+        Client client2 = new Client(
+                "Adam", "Nowak", "adam@fitness.test",
+                TEST_CLIENT_PASSWORD, 1L, ClientStatus.ACTIVE
+        );
+
+        System.out.println("===== TEST EQUALS I HASHCODE =====");
+        System.out.println("Equals: " + client1.equals(client2));
+        System.out.println("HashCode: " + (client1.hashCode() == client2.hashCode()));
     }
 }

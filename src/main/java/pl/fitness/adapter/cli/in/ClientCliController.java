@@ -5,7 +5,7 @@ import pl.fitness.application.dto.RegisterClient;
 import pl.fitness.application.dto.UpdateClient;
 import pl.fitness.application.port.in.ClientUseCase;
 
-import java.util.Scanner;
+import java.util.*;
 
 public class ClientCliController {
 
@@ -92,8 +92,28 @@ public class ClientCliController {
     }
 
     public void findAll() {
-        clientUseCase.findAll()
-                .forEach(clientDetails -> printClient(clientDetails));
+        List<ClientDetails> clients =
+                new ArrayList<>(clientUseCase.findAll());
+
+        System.out.println("Wybierz sposób sortowania:");
+        System.out.println("1. Według ID");
+        System.out.println("2. Według nazwiska");
+
+        String option = scanner.nextLine();
+
+        if (option.equals("1")) {
+            Collections.sort(clients);
+        } else if (option.equals("2")) {
+            Comparator<ClientDetails> comparator =
+                    (a, b) -> a.lastName().compareToIgnoreCase(b.lastName());
+
+            Collections.sort(clients, comparator);
+        } else {
+            System.out.println("Niepoprawna opcja");
+            return;
+        }
+
+        clients.forEach(client -> printClient(client));
     }
 
     public void findById() {

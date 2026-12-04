@@ -14,6 +14,13 @@ public class CliMenu extends Menu {
     private final AccessCliController accessController;
     private final AuthUseCase authUseCase;
 
+    private static final String[] OPTIONS = {
+            "1. Zaloguj się jako klient",
+            "2. Zaloguj się jako pracownik",
+            "3. Zarejestruj się jako klient",
+            "0. Zakończ program"
+    };
+
     public CliMenu(
             Scanner scanner,
             ClientCliController clientController,
@@ -30,17 +37,14 @@ public class CliMenu extends Menu {
 
     @Override
     protected void printMenu() {
-        System.out.println("""
+        System.out.println();
+        System.out.println("===== FITNESS SYSTEM =====");
 
-                ===== FITNESS SYSTEM =====
-
-                1. Zaloguj się jako klient
-                2. Zaloguj się jako pracownik
-                3. Zarejestruj się jako klient
-                0. Zakończ program
-
-                Wybierz opcję:
-                """);
+        for (String option : OPTIONS) {
+            System.out.println(option);
+        }
+        System.out.println();
+        System.out.println("Wybierz opcję:");
     }
 
     @Override
@@ -86,9 +90,7 @@ public class CliMenu extends Menu {
                     membershipController,
                     accessController
             );
-
             menu.run();
-
         } else if (person instanceof Employee) {
             Menu menu = new EmployeeMenu(
                     scanner,
@@ -97,7 +99,6 @@ public class CliMenu extends Menu {
                     membershipController,
                     accessController
             );
-
             menu.run();
         }
     }

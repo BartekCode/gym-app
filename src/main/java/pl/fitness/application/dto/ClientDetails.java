@@ -8,7 +8,7 @@ public record ClientDetails(
         String lastName,
         String email,
         ClientStatus clientStatus
-) {
+) implements Comparable<ClientDetails> {
 
     @Override
     public String toString() {
@@ -16,5 +16,10 @@ public record ClientDetails(
                 + firstName + " " + lastName + " | "
                 + email + " | "
                 + clientStatus;
+    }
+
+    @Override
+    public int compareTo(ClientDetails o) {
+        return Long.compare(this.id, o.id);
     }
 }

@@ -7,6 +7,7 @@ import pl.fitness.application.dto.PurchaseMembership;
 import pl.fitness.application.port.in.MembershipUseCase;
 import pl.fitness.application.port.out.ClientRepository;
 import pl.fitness.application.port.out.MembershipRepository;
+import pl.fitness.domain.exception.ClientNotFoundException;
 import pl.fitness.domain.model.client.Client;
 import pl.fitness.domain.model.membership.Membership;
 import pl.fitness.domain.model.membership.MembershipPlan;
@@ -25,7 +26,6 @@ public class MembershipService implements MembershipUseCase {
     private final ClientRepository clientRepository;
     private final MembershipRepository membershipRepository;
     private final Map<MembershipType, MembershipPlan> membershipPlans;
-    private static final String CLIENT_NOT_EXISTS = "Klient nie istnieje";
 
     public MembershipService(
             ClientRepository clientRepository, MembershipRepository membershipRepository,
@@ -110,7 +110,7 @@ public class MembershipService implements MembershipUseCase {
 
     private Client findClient(Long clientId) {
         return clientRepository.findById(clientId)
-                .orElseThrow(() -> new IllegalArgumentException(CLIENT_NOT_EXISTS));
+                .orElseThrow(() -> new ClientNotFoundException());
     }
 
     private Membership getMembership(Long clientId) {

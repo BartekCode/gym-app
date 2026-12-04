@@ -2,8 +2,6 @@ package pl.fitness.domain.model.client;
 
 import pl.fitness.domain.model.Person;
 
-import java.util.Objects;
-
 public class Client extends Person {
     private Long id;
     private ClientStatus clientStatus;

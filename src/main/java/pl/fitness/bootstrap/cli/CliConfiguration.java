@@ -102,6 +102,7 @@ public class CliConfiguration {
     public CliMenu getCliMenu() {
         DemoData.registerEmployees(employeeService);
         DemoData.registerClients(clientService);
+        DemoData.verifyEquality();
         return cliMenu;
     }
 }

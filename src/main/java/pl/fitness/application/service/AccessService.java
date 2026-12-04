@@ -5,6 +5,7 @@ import pl.fitness.application.port.in.AccessUseCase;
 import pl.fitness.application.port.out.AccessRepository;
 import pl.fitness.application.port.out.ClientRepository;
 import pl.fitness.application.port.out.MembershipRepository;
+import pl.fitness.domain.exception.ClientNotFoundException;
 import pl.fitness.domain.model.access.AccessEntry;
 import pl.fitness.domain.model.client.Client;
 import pl.fitness.domain.model.membership.Membership;
@@ -86,8 +87,7 @@ public class AccessService implements AccessUseCase {
 
     private Client findClient(long clientId) {
         return clientRepository.findById(clientId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Klient nie istnieje"));
+                .orElseThrow(() -> new ClientNotFoundException());
     }
 
 
