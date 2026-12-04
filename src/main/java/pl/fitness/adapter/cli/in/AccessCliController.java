@@ -28,8 +28,11 @@ public class AccessCliController {
     }
 
     public void findAccessHistory() {
+        findAccessHistory(readClientId());
+    }
 
-        accessUseCase.findAccessHistory(readClientId())
+    public void findAccessHistory(long clientId) {
+        accessUseCase.findAccessHistory(clientId)
                 .forEach(entry -> System.out.printf(
                         "%s | %s | %s%n",
                         entry.id(),
@@ -39,7 +42,11 @@ public class AccessCliController {
     }
 
     public void canEnter() {
-        boolean granted = accessUseCase.canEnter(readClientId());
+        canEnter(readClientId());
+    }
+
+    public void canEnter(long clientId) {
+        boolean granted = accessUseCase.canEnter(clientId);
 
         System.out.println(granted
                 ? "Klient może wejść na siłownię"

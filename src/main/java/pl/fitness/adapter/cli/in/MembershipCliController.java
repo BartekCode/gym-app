@@ -25,10 +25,7 @@ public class MembershipCliController {
         this.membershipUseCase = membershipUseCase;
     }
 
-    public void purchase() {
-        System.out.print("Podaj ID klienta: ");
-        Long clientId = Long.parseLong(scanner.nextLine());
-
+    public void purchase(long clientId) {
         System.out.println("Wybierz rodzaj karnetu:");
 
         for (MembershipType type : MembershipType.values()) {
@@ -57,7 +54,7 @@ public class MembershipCliController {
     }
 
     public void confirmPayment() {
-        Long clientId = readClientId();
+        long clientId = readClientId();
 
         PaymentView payment = membershipUseCase
                 .findPaymentsByClientId(clientId)
@@ -91,8 +88,7 @@ public class MembershipCliController {
         System.out.println("Potwierdzono i rozliczono płatność");
     }
 
-    public void extend() {
-        Long clientId = readClientId();
+    public void extend(long clientId) {
         System.out.println("Wybierz metodę płatności:");
 
         for (PaymentMethod method : PaymentMethod.values()) {
@@ -108,17 +104,17 @@ public class MembershipCliController {
         System.out.println("Oczekiwanie na płatność za przedłużenie");
     }
 
-    public void suspend() {
-        membershipUseCase.suspend(readClientId());
+    public void suspend(long clientId) {
+        membershipUseCase.suspend(clientId);
         System.out.println("Karnet został zamrożony");
     }
 
-    public void resume() {
-        membershipUseCase.resume(readClientId());
+    public void resume(long clientId) {
+        membershipUseCase.resume(clientId);
         System.out.println("Karnet został odmrożony");
     }
 
-    private Long readClientId() {
+    private long readClientId() {
         System.out.print("Podaj ID klienta: ");
         return Long.parseLong(scanner.nextLine().strip());
     }
@@ -134,8 +130,12 @@ public class MembershipCliController {
     }
 
     public void findMembershipByClientId() {
+        findMembershipByClientId(readClientId());
+    }
+
+    public void findMembershipByClientId(long clientId) {
         MembershipDetails membership =
-                membershipUseCase.findMembershipByClientId(readClientId());
+                membershipUseCase.findMembershipByClientId(clientId);
 
         System.out.printf("""
             ===== SZCZEGÓŁY KARNETU =====
@@ -159,8 +159,12 @@ public class MembershipCliController {
     }
 
     public void findPaymentsByClientId() {
+        findPaymentsByClientId(readClientId());
+    }
+
+    public void findPaymentsByClientId(long clientId) {
         List<PaymentView> payments =
-                membershipUseCase.findPaymentsByClientId(readClientId());
+                membershipUseCase.findPaymentsByClientId(clientId);
 
         if (payments.isEmpty()) {
             System.out.println("Brak płatności");
@@ -179,23 +183,24 @@ public class MembershipCliController {
         ));
     }
 
-    public void cancelMembership() {
+    public void cancelMembership(long clientId) {
         BigDecimal refundAmount =
-                membershipUseCase.cancelMembership(readClientId());
+                membershipUseCase.cancelMembership(clientId);
         System.out.println("Karnet został anulowany");
         System.out.println("Naliczony zwrot: " + refundAmount + " PLN");
     }
 
-    public void cancelPayment() {
-        membershipUseCase.cancelPayment(readClientId());
+    public void cancelPayment(long clientId) {
+        membershipUseCase.cancelPayment(clientId);
 
         System.out.println("Płatność została anulowana");
     }
 
     public void findMembershipHistory() {
+        findMembershipHistory(readClientId());
+    }
 
-        long clientId = readClientId();
-
+    public void findMembershipHistory(long clientId) {
         List<MembershipDetails> history =
                 membershipUseCase.findMembershipHistory(clientId);
 

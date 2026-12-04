@@ -65,15 +65,16 @@ public class ClientCliController {
         System.out.println("Dezaktywowano klienta");
     }
 
-    private Long readClientId() {
+    private long readClientId() {
         System.out.print("Podaj ID klienta: ");
         return Long.parseLong(scanner.nextLine());
     }
 
     public void update() {
+        update(readClientId());
+    }
 
-        Long clientId = readClientId();
-
+    public void update(long clientId) {
         System.out.print("Podaj nowe imię: ");
         String firstName = scanner.nextLine();
 
@@ -96,7 +97,11 @@ public class ClientCliController {
     }
 
     public void findById() {
-        printClient(clientUseCase.findById(readClientId()));
+        findById(readClientId());
+    }
+
+    public void findById(long clientId) {
+        printClient(clientUseCase.findById(clientId));
     }
 
     public void search() {

@@ -6,25 +6,19 @@ import pl.fitness.application.dto.UpdateClient;
 import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.out.ClientRepository;
 import pl.fitness.application.port.out.MembershipRepository;
-import pl.fitness.application.port.out.PasswordHasher;
 import pl.fitness.domain.model.client.Client;
 
-import java.time.LocalDate;
 import java.util.List;
 
 public class ClientService implements ClientUseCase {
 
     private final MembershipRepository membershipRepository;
     private final ClientRepository clientRepository;
-    private final PasswordHasher passwordHasher;
 
     public ClientService(
-            MembershipRepository membershipRepository, ClientRepository clientRepository,
-            PasswordHasher passwordHasher) {
+            MembershipRepository membershipRepository, ClientRepository clientRepository) {
         this.membershipRepository = membershipRepository;
-
         this.clientRepository = clientRepository;
-        this.passwordHasher = passwordHasher;
     }
 
     @Override
@@ -42,7 +36,7 @@ public class ClientService implements ClientUseCase {
                 command.firstName(),
                 command.lastName(),
                 email,
-                passwordHasher.hash(command.password())
+                command.password()
         );
 
         Client savedClient = clientRepository.save(client);

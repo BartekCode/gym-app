@@ -6,18 +6,14 @@ import pl.fitness.adapter.cli.in.ClientCliController;
 import pl.fitness.adapter.cli.in.MembershipCliController;
 import pl.fitness.adapter.cli.out.InMemoryAccessRepository;
 import pl.fitness.adapter.cli.out.InMemoryClientRepository;
+import pl.fitness.adapter.cli.out.InMemoryEmployeeRepository;
 import pl.fitness.adapter.cli.out.InMemoryMembershipRepository;
-import pl.fitness.adapter.security.Pbkdf2PasswordHasher;
-import pl.fitness.application.port.in.AccessUseCase;
-import pl.fitness.application.port.in.ClientUseCase;
-import pl.fitness.application.port.in.MembershipUseCase;
+import pl.fitness.application.port.in.*;
 import pl.fitness.application.port.out.AccessRepository;
 import pl.fitness.application.port.out.ClientRepository;
+import pl.fitness.application.port.out.EmployeeRepository;
 import pl.fitness.application.port.out.MembershipRepository;
-import pl.fitness.application.port.out.PasswordHasher;
-import pl.fitness.application.service.AccessService;
-import pl.fitness.application.service.ClientService;
-import pl.fitness.application.service.MembershipService;
+import pl.fitness.application.service.*;
 import pl.fitness.domain.model.membership.MembershipPlan;
 import pl.fitness.domain.model.membership.MembershipType;
 
@@ -35,7 +31,8 @@ public class CliConfiguration {
     private final MembershipRepository membershipRepository =
             new InMemoryMembershipRepository();
 
-    private final PasswordHasher passwordHasher = new Pbkdf2PasswordHasher();
+    private final EmployeeRepository employeeRepository =
+            new InMemoryEmployeeRepository();
 
     private final Map<MembershipType, MembershipPlan> membershipPlans =
             Map.of(
@@ -59,11 +56,10 @@ public class CliConfiguration {
                     )
             );
 
-    private final ClientUseCase clientUseCase =
+    private final ClientUseCase clientService =
             new ClientService(
                     membershipRepository,
-                    clientRepository,
-                    passwordHasher
+                    clientRepository
             );
 
     private final MembershipUseCase membershipUseCase =
@@ -73,8 +69,14 @@ public class CliConfiguration {
                     membershipPlans
             );
 
+    private final EmployeeUseCase employeeService =
+            new EmployeeService(employeeRepository);
+
+    private final AuthUseCase authService =
+            new AuthService(clientRepository, employeeRepository);
+
     private final ClientCliController clientCliController =
-            new ClientCliController(scanner, clientUseCase);
+            new ClientCliController(scanner, clientService);
 
     private final MembershipCliController membershipCliController =
             new MembershipCliController(scanner, membershipUseCase);
@@ -96,10 +98,12 @@ public class CliConfiguration {
             scanner,
             clientCliController,
             membershipCliController,
-            accessCliController
+            accessCliController,
+            authService
     );
 
     public CliMenu getCliMenu() {
+        DemoData.initializeData(clientService, employeeService);
         return cliMenu;
     }
 }
