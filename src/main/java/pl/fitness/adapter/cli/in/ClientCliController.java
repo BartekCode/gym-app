@@ -65,14 +65,6 @@ public class ClientCliController {
         System.out.println("Dezaktywowano klienta");
     }
 
-    public void canEnter() {
-        boolean canEnter = clientUseCase.canEnter(readClientId());
-
-        System.out.println(canEnter
-                ? "Dostęp przyznany"
-                : "Odmowa dostępu");
-    }
-
     private Long readClientId() {
         System.out.print("Podaj ID klienta: ");
         return Long.parseLong(scanner.nextLine());

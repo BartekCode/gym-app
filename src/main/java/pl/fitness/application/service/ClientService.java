@@ -83,19 +83,6 @@ public class ClientService implements ClientUseCase {
         clientRepository.save(client);
     }
 
-    @Override
-    public boolean canEnter(long clientId) {
-        Client client = findClient(clientId);
-
-        if (!client.isActive()) {
-            return false;
-        }
-
-        return membershipRepository.findCurrentByClientId(clientId)
-                .map(membership -> membership.isValid(LocalDate.now()))
-                .orElse(false);
-    }
-
     private Client findClient(Long clientId) {
         return clientRepository.findById(clientId)
                 .orElseThrow(() -> new IllegalArgumentException("Klient nie istnieje"));

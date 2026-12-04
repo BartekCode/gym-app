@@ -1,0 +1,40 @@
+package pl.fitness.adapter.cli.out;
+
+import pl.fitness.application.port.out.AccessRepository;
+import pl.fitness.domain.model.access.AccessEntry;
+
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class InMemoryAccessRepository implements AccessRepository {
+
+    private final Map<Long, AccessEntry> entries = new HashMap<>();
+
+    private long sequence = 0L;
+
+    @Override
+    public AccessEntry save(AccessEntry entry) {
+
+        AccessEntry savedEntry = new AccessEntry(
+                entry.id() == null ? ++sequence : entry.id(),
+                entry.clientId(),
+                entry.attemptedAt(),
+                entry.granted()
+        );
+
+        entries.put(savedEntry.id(), savedEntry);
+
+        return savedEntry;
+    }
+
+    @Override
+    public List<AccessEntry> findAllByClientId(long clientId) {
+        return entries.values()
+                .stream()
+                .filter(entry -> entry.clientId() == clientId)
+                .sorted(Comparator.comparing(AccessEntry::attemptedAt).reversed())
+                .toList();
+    }
+}

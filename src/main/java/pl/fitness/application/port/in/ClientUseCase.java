@@ -19,8 +19,6 @@ public interface ClientUseCase {
 
     void deactivate(long clientId);
 
-    boolean canEnter(long clientId);
-
     void update(UpdateClient command);
 
     List<ClientDetails> findAll();

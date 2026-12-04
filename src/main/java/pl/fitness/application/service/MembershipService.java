@@ -8,7 +8,6 @@ import pl.fitness.application.port.in.MembershipUseCase;
 import pl.fitness.application.port.out.ClientRepository;
 import pl.fitness.application.port.out.MembershipRepository;
 import pl.fitness.domain.model.client.Client;
-import pl.fitness.domain.model.client.ClientStatus;
 import pl.fitness.domain.model.membership.Membership;
 import pl.fitness.domain.model.membership.MembershipPlan;
 import pl.fitness.domain.model.membership.MembershipType;

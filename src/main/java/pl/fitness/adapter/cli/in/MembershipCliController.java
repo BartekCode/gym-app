@@ -216,4 +216,19 @@ public class MembershipCliController {
                 m.validUntil()
         ));
     }
+
+    public void findPaymentsByMembershipId() {
+        System.out.print("Podaj ID karnetu: ");
+        long membershipId = Long.parseLong(scanner.nextLine().strip());
+
+        membershipUseCase.findPaymentsByMembershipId(membershipId)
+                .forEach(payment -> System.out.printf(
+                        "%s | %.2f PLN | %s | %s | %s%n",
+                        payment.id(),
+                        payment.amount(),
+                        payment.paymentMethod(),
+                        payment.paymentStatus(),
+                        payment.createdAt()
+                ));
+    }
 }

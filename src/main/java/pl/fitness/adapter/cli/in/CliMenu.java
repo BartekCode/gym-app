@@ -7,15 +7,17 @@ public class CliMenu {
     private final Scanner scanner;
     private final ClientCliController clientController;
     private final MembershipCliController membershipController;
+    private final AccessCliController accessController;
 
     public CliMenu(
             Scanner scanner,
             ClientCliController clientController,
-            MembershipCliController membershipController) {
+            MembershipCliController membershipController, AccessCliController accessController) {
 
         this.scanner = scanner;
         this.clientController = clientController;
         this.membershipController = membershipController;
+        this.accessController = accessController;
     }
 
     public void run() {
@@ -29,7 +31,7 @@ public class CliMenu {
                     case "3" -> clientController.block();
                     case "4" -> clientController.unblock();
                     case "5" -> clientController.deactivate();
-                    case "6" -> clientController.canEnter();
+                    case "6" -> accessController.canEnter();
                     case "7" -> membershipController.purchase();
                     case "8" -> membershipController.confirmPayment();
                     case "9" -> clientController.update();
@@ -45,6 +47,9 @@ public class CliMenu {
                     case "19" -> membershipController.cancelMembership();
                     case "20" -> membershipController.cancelPayment();
                     case "21" -> membershipController.findMembershipHistory();
+                    case "22" -> membershipController.findPaymentsByMembershipId();
+                    case "23" -> accessController.registerEntry();
+                    case "24" -> accessController.findAccessHistory();
                     case "0" -> { return; }
                     default -> System.out.println("Niepoprawna opcja");
                 }
@@ -80,6 +85,9 @@ public class CliMenu {
                 19. Anuluj karnet
                 20. Anuluj oczekującą płatność
                 21. Wyświetl historię członkostwa
+                22. Wyświetl płatności konkretnego karnetu
+                23. Zarejestruj wejście na siłownię
+                24. Wyświetl historię wizyt klienta
                 0. Zakończ
 
                 Wybierz opcję:

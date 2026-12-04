@@ -1,16 +1,21 @@
 package pl.fitness.bootstrap.cli;
 
+import pl.fitness.adapter.cli.in.AccessCliController;
 import pl.fitness.adapter.cli.in.CliMenu;
 import pl.fitness.adapter.cli.in.ClientCliController;
 import pl.fitness.adapter.cli.in.MembershipCliController;
+import pl.fitness.adapter.cli.out.InMemoryAccessRepository;
 import pl.fitness.adapter.cli.out.InMemoryClientRepository;
 import pl.fitness.adapter.cli.out.InMemoryMembershipRepository;
 import pl.fitness.adapter.security.Pbkdf2PasswordHasher;
+import pl.fitness.application.port.in.AccessUseCase;
 import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.in.MembershipUseCase;
+import pl.fitness.application.port.out.AccessRepository;
 import pl.fitness.application.port.out.ClientRepository;
 import pl.fitness.application.port.out.MembershipRepository;
 import pl.fitness.application.port.out.PasswordHasher;
+import pl.fitness.application.service.AccessService;
 import pl.fitness.application.service.ClientService;
 import pl.fitness.application.service.MembershipService;
 import pl.fitness.domain.model.membership.MembershipPlan;
@@ -74,10 +79,24 @@ public class CliConfiguration {
     private final MembershipCliController membershipCliController =
             new MembershipCliController(scanner, membershipUseCase);
 
+    private final AccessRepository accessRepository =
+            new InMemoryAccessRepository();
+
+    private final AccessUseCase accessUseCase =
+            new AccessService(
+                    clientRepository,
+                    membershipRepository,
+                    accessRepository
+            );
+
+    private final AccessCliController accessCliController =
+            new AccessCliController(scanner, accessUseCase);
+
     private final CliMenu cliMenu = new CliMenu(
             scanner,
             clientCliController,
-            membershipCliController
+            membershipCliController,
+            accessCliController
     );
 
     public CliMenu getCliMenu() {
