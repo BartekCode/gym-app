@@ -11,12 +11,10 @@ import java.util.Map;
 public class InMemoryAccessRepository implements AccessRepository {
 
     private final Map<Long, AccessEntry> entries = new HashMap<>();
-
     private long sequence = 0L;
 
     @Override
     public AccessEntry save(AccessEntry entry) {
-
         AccessEntry savedEntry = new AccessEntry(
                 entry.id() == null ? ++sequence : entry.id(),
                 entry.clientId(),
@@ -34,7 +32,7 @@ public class InMemoryAccessRepository implements AccessRepository {
         return entries.values()
                 .stream()
                 .filter(entry -> entry.clientId() == clientId)
-                .sorted(Comparator.comparing(AccessEntry::attemptedAt).reversed())
+                .sorted(Comparator.comparing((AccessEntry entry) -> entry.attemptedAt()).reversed())
                 .toList();
     }
 }

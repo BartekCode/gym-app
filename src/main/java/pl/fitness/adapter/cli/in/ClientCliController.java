@@ -93,7 +93,7 @@ public class ClientCliController {
 
     public void findAll() {
         clientUseCase.findAll()
-                .forEach(this::printClient);
+                .forEach(clientDetails -> printClient(clientDetails));
     }
 
     public void findById() {
@@ -108,7 +108,7 @@ public class ClientCliController {
         System.out.print("Wprowadź szukaną frazę: ");
 
         clientUseCase.search(scanner.nextLine())
-                .forEach(this::printClient);
+                .forEach(clientDetails -> printClient(clientDetails));
     }
 
     private void printClient(ClientDetails client) {

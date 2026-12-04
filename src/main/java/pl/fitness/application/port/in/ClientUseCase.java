@@ -8,22 +8,12 @@ import java.util.List;
 
 public interface ClientUseCase {
     Long register(RegisterClient registerClient);
-
-    void updateClient(UpdateClient updateClient);
-
     void activate(long clientId);
-
     void block(long clientId);
-
     void unblock(long clientId);
-
     void deactivate(long clientId);
-
     void update(UpdateClient command);
-
     List<ClientDetails> findAll();
-
     ClientDetails findById(long clientId);
-
     List<ClientDetails> search(String query);
 }

@@ -32,17 +32,13 @@ public class AccessService implements AccessUseCase {
 
     @Override
     public boolean registerEntry(long clientId) {
-
         Client client = findClient(clientId);
-
         LocalDateTime now = LocalDateTime.now();
         LocalDate date = now.toLocalDate();
-
         boolean granted = false;
 
         if (client.isActive()) {
-            Optional<Membership> currentMembership =
-                    membershipRepository.findCurrentByClientId(clientId);
+            Optional<Membership> currentMembership = membershipRepository.findCurrentByClientId(clientId);
 
             if (currentMembership.isPresent()) {
                 Membership membership = currentMembership.get();
@@ -57,7 +53,6 @@ public class AccessService implements AccessUseCase {
                 }
             }
         }
-
         accessRepository.save(new AccessEntry(
                 clientId,
                 now,
@@ -69,9 +64,7 @@ public class AccessService implements AccessUseCase {
 
     @Override
     public boolean canEnter(long clientId) {
-
         Client client = findClient(clientId);
-
         return client.isActive()
                 && membershipRepository.findCurrentByClientId(clientId)
                 .map(m -> m.isValid(LocalDate.now()))

@@ -17,11 +17,11 @@ import pl.fitness.domain.model.payment.PaymentMethod;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class MembershipService implements MembershipUseCase {
-
     private final ClientRepository clientRepository;
     private final MembershipRepository membershipRepository;
     private final Map<MembershipType, MembershipPlan> membershipPlans;
@@ -69,9 +69,7 @@ public class MembershipService implements MembershipUseCase {
     @Override
     public void confirmPayment(long clientId) {
         Membership membership = getMembership(clientId);
-
         membership.confirmPayment(LocalDate.now());
-
         membershipRepository.save(membership);
     }
 
@@ -99,9 +97,7 @@ public class MembershipService implements MembershipUseCase {
     @Override
     public void resume(long clientId) {
         Membership membership = getMembership(clientId);
-
         membership.resume(LocalDate.now());
-
         membershipRepository.save(membership);
     }
 
@@ -133,7 +129,7 @@ public class MembershipService implements MembershipUseCase {
 
         return membershipRepository.findAllByClientId(clientId)
                 .stream()
-                .map(this::toMembershipDetails)
+                .map(membership -> toMembershipDetails(membership))
                 .toList();
     }
 
@@ -143,7 +139,7 @@ public class MembershipService implements MembershipUseCase {
                 .orElseThrow(() -> new IllegalArgumentException("Karnet nie istnieje"))
                 .getPayments()
                 .stream()
-                .map(this::toPaymentView)
+                .map(payment -> toPaymentView(payment))
                 .toList();
     }
 
@@ -163,13 +159,17 @@ public class MembershipService implements MembershipUseCase {
 
     @Override
     public List<PaymentView> findPaymentsByClientId(long clientId) {
-        return membershipRepository.findAllByClientId(clientId)
-                .stream()
-                .flatMap(m -> m.getPayments().stream())
-                .map(this::toPaymentView
-                )
-                .toList();
+        List<PaymentView> payments = new ArrayList<>();
+
+        for (Membership membership : membershipRepository.findAllByClientId(clientId)) {
+            for (Payment payment : membership.getPayments()) {
+                payments.add(toPaymentView(payment));
+            }
+        }
+
+        return payments;
     }
+
     @Override
     public BigDecimal cancelMembership(long clientId) {
         Membership membership = getMembership(clientId);

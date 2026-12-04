@@ -6,7 +6,7 @@ import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.in.EmployeeUseCase;
 
 public abstract class DemoData {
-    private static final String testPassword = "test123";
+    private static final String TEST_PASSWORD = "test123";
 
     public static void initializeData(
             ClientUseCase clientService,
@@ -14,27 +14,27 @@ public abstract class DemoData {
 
         employeeService.register(new RegisterEmployee(
                 "Jan", "Kowalski",
-                "jan@fitness.test", testPassword
+                "jan@fitness.test", TEST_PASSWORD
         ));
 
         long client1 = clientService.register(new RegisterClient(
                 "Adam", "Nowak",
-                "adam@fitness.test", testPassword
+                "adam@fitness.test", TEST_PASSWORD
         ));
 
         long client2 = clientService.register(new RegisterClient(
                 "Anna", "Wiśniewska",
-                "anna@fitness.test", testPassword
+                "anna@fitness.test", TEST_PASSWORD
         ));
 
         clientService.register(new RegisterClient(
                 "Piotr", "Zieliński",
-                "piotr@fitness.test", testPassword
+                "piotr@fitness.test", TEST_PASSWORD
         ));
 
         long client4 = clientService.register(new RegisterClient(
                 "Katarzyna", "Wójcik",
-                "katarzyna@fitness.test", testPassword
+                "katarzyna@fitness.test", TEST_PASSWORD
         ));
 
         clientService.activate(client1);

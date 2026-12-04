@@ -5,25 +5,19 @@ import pl.fitness.application.dto.RegisterClient;
 import pl.fitness.application.dto.UpdateClient;
 import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.out.ClientRepository;
-import pl.fitness.application.port.out.MembershipRepository;
 import pl.fitness.domain.model.client.Client;
 
 import java.util.List;
 
 public class ClientService implements ClientUseCase {
-
-    private final MembershipRepository membershipRepository;
     private final ClientRepository clientRepository;
 
-    public ClientService(
-            MembershipRepository membershipRepository, ClientRepository clientRepository) {
-        this.membershipRepository = membershipRepository;
+    public ClientService(ClientRepository clientRepository) {
         this.clientRepository = clientRepository;
     }
 
     @Override
     public Long register(RegisterClient command) {
-
         String email = command.email()
                 .strip()
                 .toLowerCase();
@@ -42,11 +36,6 @@ public class ClientService implements ClientUseCase {
         Client savedClient = clientRepository.save(client);
 
         return savedClient.getId();
-    }
-
-    @Override
-    public void updateClient(UpdateClient updateClient) {
-
     }
 
     @Override
@@ -84,9 +73,7 @@ public class ClientService implements ClientUseCase {
 
     @Override
     public void update(UpdateClient command) {
-
         Client client = findClient(command.clientId());
-
         String email = command.email()
                 .strip()
                 .toLowerCase();
@@ -96,8 +83,7 @@ public class ClientService implements ClientUseCase {
                 .isPresent();
 
         if (emailTaken) {
-            throw new IllegalStateException(
-                    "Email jest już zajęty");
+            throw new IllegalStateException("Email jest już zajęty");
         }
 
         client.updateDetails(
@@ -113,7 +99,7 @@ public class ClientService implements ClientUseCase {
     public List<ClientDetails> findAll() {
         return clientRepository.findAll()
                 .stream()
-                .map(this::toDetails)
+                .map(client -> toDetails(client))
                 .toList();
     }
 
@@ -126,7 +112,7 @@ public class ClientService implements ClientUseCase {
     public List<ClientDetails> search(String query) {
         return clientRepository.search(query)
                 .stream()
-                .map(this::toDetails)
+                .map(client -> toDetails(client))
                 .toList();
     }
 

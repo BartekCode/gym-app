@@ -49,11 +49,9 @@ public class InMemoryMembershipRepository implements MembershipRepository {
         return memberships.values()
                 .stream()
                 .filter(m -> m.getClientId() == clientId)
-                .filter(m -> m.getMembershipStatus()
-                        != MembershipStatus.CANCELLED)
-                .filter(m -> m.getMembershipStatus()
-                        != MembershipStatus.USED)
-                .max(Comparator.comparing(Membership::getId));
+                .filter(m -> m.getMembershipStatus() != MembershipStatus.CANCELLED)
+                .filter(m -> m.getMembershipStatus() != MembershipStatus.USED)
+                .max(Comparator.comparing((Membership membership) -> membership.getId()));
     }
 
     @Override

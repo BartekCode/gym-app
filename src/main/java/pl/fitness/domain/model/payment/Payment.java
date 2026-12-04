@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 
 public class Payment {
     private Long id;
@@ -76,21 +75,21 @@ public class Payment {
             throw new IllegalStateException("Można zwrócić tylko opłaconą płatność");
         }
 
-        long totalDays = ChronoUnit.DAYS.between(from, to);
+        long totalDays = to.toEpochDay() - from.toEpochDay();
 
         if (totalDays <= 0) {
             throw new IllegalArgumentException("Niepoprawny okres ważności karnetu");
         }
 
-        long daysLeft = Math.max(0,
-                ChronoUnit.DAYS.between(now, to));
+        long daysLeft = to.toEpochDay() - now.toEpochDay();
 
-        daysLeft = Math.min(daysLeft, totalDays);
+        if (daysLeft < 0) {
+            daysLeft = 0;
+        }
 
         BigDecimal refundAmount = amount
                 .multiply(BigDecimal.valueOf(daysLeft))
-                .divide(BigDecimal.valueOf(totalDays),
-                        2, RoundingMode.HALF_UP);
+                .divide(BigDecimal.valueOf(totalDays), 2, RoundingMode.HALF_UP);
 
         if (refundAmount.signum() > 0) {
             this.status = PaymentStatus.REFUNDED;

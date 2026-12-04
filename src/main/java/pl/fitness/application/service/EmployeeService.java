@@ -13,7 +13,7 @@ public class EmployeeService implements EmployeeUseCase {
     }
 
     @Override
-    public Long register(RegisterEmployee command) {
+    public long register(RegisterEmployee command) {
 
         String email = command.email()
                 .strip()

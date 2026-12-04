@@ -3,7 +3,6 @@ package pl.fitness.domain.model.employee;
 import pl.fitness.domain.model.Person;
 
 public class Employee extends Person {
-
     private final Long id;
 
     public Employee(

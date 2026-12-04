@@ -29,7 +29,16 @@ public class Membership {
         this.payments = new ArrayList<>();
     }
 
-    public Membership(Long id, Long clientId, MembershipPlan membershipPlan, MembershipStatus membershipStatus, LocalDate validFrom, LocalDate validUntil, List<Payment> payments, LocalDate suspendedAt) {
+    public Membership(
+            Long id,
+            Long clientId,
+            MembershipPlan membershipPlan,
+            MembershipStatus membershipStatus,
+            LocalDate validFrom,
+            LocalDate validUntil,
+            List<Payment> payments,
+            LocalDate suspendedAt
+    ) {
         this.id = id;
         this.clientId = clientId;
         this.membershipPlan = membershipPlan;
@@ -96,7 +105,7 @@ public class Membership {
             throw new IllegalArgumentException("Niepoprawna data wznowienia");
         }
 
-        long suspendedDays = ChronoUnit.DAYS.between(suspendedAt, date);
+        long suspendedDays = date.toEpochDay() - suspendedAt.toEpochDay();
 
         this.validUntil = validUntil.plusDays(suspendedDays);
         this.suspendedAt = null;
@@ -112,7 +121,7 @@ public class Membership {
             throw new IllegalStateException("Można zawiesić tylko ważny karnet");
         }
 
-        if (payments.stream().anyMatch(Payment::isPending)) {
+        if (payments.stream().anyMatch(payment -> payment.isPending())) {
             throw new IllegalStateException("Najpierw rozlicz oczekującą płatność");
         }
 
@@ -130,9 +139,9 @@ public class Membership {
         }
 
         BigDecimal refundAmount = payments.stream()
-                .filter(Payment::isPaid)
-                .max(Comparator.comparing(Payment::getCreatedAt))
-                .map(p -> p.refund(
+                .filter((Payment payment) -> payment.isPaid())
+                .max(Comparator.comparing(payment -> payment.getCreatedAt()))
+                .map(payment -> payment.refund(
                         validUntil.minus(membershipPlan.duration()),
                         validUntil,
                         LocalDate.now()
@@ -140,8 +149,8 @@ public class Membership {
                 .orElse(BigDecimal.ZERO);
 
         payments.stream()
-                .filter(Payment::isPending)
-                .forEach(Payment::cancel);
+                .filter((Payment payment) -> payment.isPending())
+                .forEach(payment -> payment.cancel());
 
         this.membershipStatus = MembershipStatus.CANCELLED;
         this.suspendedAt = null;
@@ -150,8 +159,7 @@ public class Membership {
 
     private void extend(Payment payment, LocalDate date) {
         if (isSingleEntry()) {
-            throw new IllegalStateException(
-                    "Operacja niedostępna dla karnetu jednorazowego");
+            throw new IllegalStateException("Operacja niedostępna dla karnetu jednorazowego");
         }
 
         if (!payments.contains(payment)) {
@@ -166,9 +174,7 @@ public class Membership {
             throw new IllegalStateException("Nie można przedłużyć karnetu");
         }
 
-        LocalDate baseDate = validUntil.isBefore(date)
-                ? date
-                : validUntil;
+        LocalDate baseDate = validUntil.isBefore(date) ? date : validUntil;
 
         LocalDate newValidUntil = baseDate.plus(membershipPlan.duration());
 
@@ -189,14 +195,14 @@ public class Membership {
 
     private boolean isPaid() {
         return payments.stream()
-                .anyMatch(Payment::canBeApplied);
+                .anyMatch((Payment payment) -> payment.canBeApplied());
     }
 
     public Payment createPayment(
             PaymentMethod paymentMethod,
             LocalDateTime date) {
 
-        if (payments.stream().anyMatch(Payment::isPending)) {
+        if (payments.stream().anyMatch((Payment payment) -> payment.isPending())) {
             throw new IllegalStateException("Istnieje już oczekująca płatność");
         }
 
@@ -212,13 +218,12 @@ public class Membership {
     }
 
     public void confirmPayment(LocalDate date) {
-        if (membershipStatus != MembershipStatus.PENDING
-                && membershipStatus != MembershipStatus.ACTIVE) {
+        if (membershipStatus != MembershipStatus.PENDING && membershipStatus != MembershipStatus.ACTIVE) {
             throw new IllegalStateException("Nie można potwierdzić płatności");
         }
 
         Payment payment = payments.stream()
-                .filter(Payment::isPending)
+                .filter((Payment p) -> p.isPending())
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("Brak oczekującej płatności"));
 

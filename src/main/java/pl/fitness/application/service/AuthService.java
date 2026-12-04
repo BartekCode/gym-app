@@ -28,8 +28,7 @@ public class AuthService implements AuthUseCase {
                         "Nieprawidłowe dane logowania"));
 
         if (!client.getPassword().equals(password)) {
-            throw new IllegalArgumentException(
-                    "Nieprawidłowe dane logowania");
+            throw new IllegalArgumentException("Nieprawidłowe dane logowania");
         }
 
         if (client.getClientStatus() == ClientStatus.BLOCKED) {

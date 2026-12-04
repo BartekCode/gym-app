@@ -61,8 +61,7 @@ public class MembershipCliController {
                 .stream()
                 .filter(p -> p.paymentStatus() == PaymentStatus.PENDING)
                 .findFirst()
-                .orElseThrow(() -> new IllegalStateException(
-                        "Brak oczekującej płatności"));
+                .orElseThrow(() -> new IllegalStateException("Brak oczekującej płatności"));
 
         System.out.printf("""
             ===== POTWIERDZENIE PŁATNOŚCI =====
@@ -152,8 +151,7 @@ public class MembershipCliController {
                 membership.price(),
                 membership.validFrom(),
                 membership.validUntil(),
-                membership.suspendedAt() == null
-                        ? "-" : membership.suspendedAt(),
+                membership.suspendedAt() == null ? "-" : membership.suspendedAt(),
                 membership.valid() ? "TAK" : "NIE"
         );
     }
@@ -184,15 +182,13 @@ public class MembershipCliController {
     }
 
     public void cancelMembership(long clientId) {
-        BigDecimal refundAmount =
-                membershipUseCase.cancelMembership(clientId);
+        BigDecimal refundAmount = membershipUseCase.cancelMembership(clientId);
         System.out.println("Karnet został anulowany");
         System.out.println("Naliczony zwrot: " + refundAmount + " PLN");
     }
 
     public void cancelPayment(long clientId) {
         membershipUseCase.cancelPayment(clientId);
-
         System.out.println("Płatność została anulowana");
     }
 
@@ -201,8 +197,7 @@ public class MembershipCliController {
     }
 
     public void findMembershipHistory(long clientId) {
-        List<MembershipDetails> history =
-                membershipUseCase.findMembershipHistory(clientId);
+        List<MembershipDetails> history = membershipUseCase.findMembershipHistory(clientId);
 
         if (history.isEmpty()) {
             System.out.println("Brak historii członkostwa");
@@ -210,7 +205,6 @@ public class MembershipCliController {
         }
 
         System.out.println("===== HISTORIA CZŁONKOSTWA =====");
-
         history.forEach(m -> System.out.printf(
                 "%s | %s | %s | %.2f PLN | %s - %s%n",
                 m.id(),

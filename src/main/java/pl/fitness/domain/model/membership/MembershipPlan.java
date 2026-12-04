@@ -9,7 +9,7 @@ public record MembershipPlan(
         Period duration
 ) {
     public MembershipPlan(MembershipType membershipType, BigDecimal price, Period duration) {
-        if (price.signum() <= 0) {
+        if (price.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Cena musi być dodatnia");
         }
 

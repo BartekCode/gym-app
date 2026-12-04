@@ -12,7 +12,6 @@ public class InMemoryClientRepository implements ClientRepository {
 
     @Override
     public Client save(Client client) {
-
         if (client.getId() == null) {
             client = new Client(
                     client.getFirstName(),
@@ -56,15 +55,14 @@ public class InMemoryClientRepository implements ClientRepository {
 
     @Override
     public List<Client> search(String query) {
-
-        String value = query.strip().toLowerCase(Locale.ROOT);
+        String value = query.strip().toLowerCase();
 
         return clients.values()
                 .stream()
                 .filter(client ->
-                        client.getFirstName().toLowerCase(Locale.ROOT).contains(value)
-                                || client.getLastName().toLowerCase(Locale.ROOT).contains(value)
-                                || client.getEmail().toLowerCase(Locale.ROOT).contains(value))
+                        client.getFirstName().toLowerCase().contains(value)
+                                || client.getLastName().toLowerCase().contains(value)
+                                || client.getEmail().toLowerCase().contains(value))
                 .toList();
     }
 }

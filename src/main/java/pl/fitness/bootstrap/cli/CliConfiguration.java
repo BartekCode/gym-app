@@ -57,10 +57,7 @@ public class CliConfiguration {
             );
 
     private final ClientUseCase clientService =
-            new ClientService(
-                    membershipRepository,
-                    clientRepository
-            );
+            new ClientService(clientRepository);
 
     private final MembershipUseCase membershipUseCase =
             new MembershipService(
