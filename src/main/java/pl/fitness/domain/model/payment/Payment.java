@@ -87,13 +87,18 @@ public class Payment {
             daysLeft = 0;
         }
 
+        if (daysLeft > totalDays) {
+            daysLeft = totalDays;
+        }
+
         BigDecimal refundAmount = amount
                 .multiply(BigDecimal.valueOf(daysLeft))
                 .divide(BigDecimal.valueOf(totalDays), 2, RoundingMode.HALF_UP);
 
-        if (refundAmount.signum() > 0) {
+        if (refundAmount.compareTo(BigDecimal.ZERO) > 0) {
             this.status = PaymentStatus.REFUNDED;
         }
+
         this.refundedAmount = refundAmount;
         return refundAmount;
     }

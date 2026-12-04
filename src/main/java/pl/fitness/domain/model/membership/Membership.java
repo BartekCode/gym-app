@@ -265,8 +265,7 @@ public class Membership {
     }
 
     public boolean isSingleEntry() {
-        return membershipPlan.membershipType()
-                == MembershipType.SINGLE_ENTRY;
+        return membershipPlan.membershipType() == MembershipType.SINGLE_ENTRY;
     }
 
     public void consumeEntry(LocalDate date) {

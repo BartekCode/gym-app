@@ -11,6 +11,7 @@ import pl.fitness.domain.exception.ClientNotFoundException;
 import pl.fitness.domain.model.client.Client;
 import pl.fitness.domain.model.membership.Membership;
 import pl.fitness.domain.model.membership.MembershipPlan;
+import pl.fitness.domain.model.membership.MembershipStatus;
 import pl.fitness.domain.model.membership.MembershipType;
 import pl.fitness.domain.model.payment.Payment;
 import pl.fitness.domain.model.payment.PaymentMethod;
@@ -44,10 +45,19 @@ public class MembershipService implements MembershipUseCase {
             throw new IllegalStateException("Przed zakupem karnetu należy aktywować konto klienta");
         }
 
-        if (membershipRepository
+        LocalDate today = LocalDate.now();
+        boolean blocksPurchase = membershipRepository
                 .findCurrentByClientId(client.getId())
-                .isPresent()) {
-            throw new IllegalStateException("Klient posiada już członkostwo");
+                .filter(membership ->
+                        membership.isValid(today)
+                                || membership.getMembershipStatus() == MembershipStatus.SUSPENDED
+                                || membership.getPayments().stream()
+                                .anyMatch(payment -> payment.isPending()))
+                .isPresent();
+
+        if (blocksPurchase) {
+            throw new IllegalStateException(
+                    "Klient ma ważny lub zawieszony karnet albo oczekującą płatność");
         }
 
         MembershipPlan plan = membershipPlans.get(command.membershipType());
