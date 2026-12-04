@@ -48,11 +48,7 @@ public class MembershipService implements MembershipUseCase {
         LocalDate today = LocalDate.now();
         boolean blocksPurchase = membershipRepository
                 .findCurrentByClientId(client.getId())
-                .filter(membership ->
-                        membership.isValid(today)
-                                || membership.getMembershipStatus() == MembershipStatus.SUSPENDED
-                                || membership.getPayments().stream()
-                                .anyMatch(payment -> payment.isPending()))
+                .filter(membership -> membership.blocksNewPurchase(today))
                 .isPresent();
 
         if (blocksPurchase) {
@@ -67,12 +63,7 @@ public class MembershipService implements MembershipUseCase {
         }
 
         Membership membership = new Membership(client.getId(), plan);
-
-        membership.createPayment(
-                command.paymentMethod(),
-                LocalDateTime.now()
-        );
-
+        membership.createPayment(command.paymentMethod(), LocalDateTime.now());
         membershipRepository.save(membership);
     }
 

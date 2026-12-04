@@ -120,7 +120,7 @@ public class Membership {
             throw new IllegalStateException("Można zawiesić tylko ważny karnet");
         }
 
-        if (payments.stream().anyMatch(payment -> payment.isPending())) {
+        if (hasPendingPayment()) {
             throw new IllegalStateException("Najpierw rozlicz oczekującą płatność");
         }
 
@@ -192,16 +192,25 @@ public class Membership {
                 && date.isBefore(validUntil);
     }
 
+    public boolean blocksNewPurchase(LocalDate date) {
+        return isValid(date)
+                || membershipStatus == MembershipStatus.SUSPENDED
+                || hasPendingPayment();
+    }
+
+    private boolean hasPendingPayment() {
+        return payments.stream().anyMatch(payment -> payment.isPending());
+    }
+
     private boolean isPaid() {
-        return payments.stream()
-                .anyMatch((Payment payment) -> payment.canBeApplied());
+        return payments.stream().anyMatch((Payment payment) -> payment.canBeApplied());
     }
 
     public Payment createPayment(
             PaymentMethod paymentMethod,
             LocalDateTime date) {
 
-        if (payments.stream().anyMatch((Payment payment) -> payment.isPending())) {
+        if (hasPendingPayment()) {
             throw new IllegalStateException("Istnieje już oczekująca płatność");
         }
 
