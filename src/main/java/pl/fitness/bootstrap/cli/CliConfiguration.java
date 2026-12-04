@@ -100,7 +100,8 @@ public class CliConfiguration {
     );
 
     public CliMenu getCliMenu() {
-        DemoData.initializeData(clientService, employeeService);
+        DemoData.registerEmployees(employeeService);
+        DemoData.registerClients(clientService);
         return cliMenu;
     }
 }
