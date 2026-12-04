@@ -243,7 +243,7 @@ public class Membership {
         }
 
         Payment payment = payments.stream()
-                .filter(Payment::isPending)
+                .filter((Payment p) -> p.isPending())
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("Brak oczekującej płatności"));
 

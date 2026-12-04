@@ -14,7 +14,6 @@ public class EmployeeService implements EmployeeUseCase {
 
     @Override
     public long register(RegisterEmployee command) {
-
         String email = command.email()
                 .strip()
                 .toLowerCase();

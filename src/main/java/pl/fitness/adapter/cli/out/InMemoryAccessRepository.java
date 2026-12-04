@@ -31,7 +31,7 @@ public class InMemoryAccessRepository implements AccessRepository {
     public List<AccessEntry> findAllByClientId(long clientId) {
         return entries.values()
                 .stream()
-                .filter(entry -> entry.clientId() == clientId)
+                .filter((AccessEntry entry) -> entry.clientId() == clientId)
                 .sorted(Comparator.comparing((AccessEntry entry) -> entry.attemptedAt()).reversed())
                 .toList();
     }

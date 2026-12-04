@@ -15,13 +15,11 @@ public class InMemoryMembershipRepository implements MembershipRepository {
     @Override
     public Membership save(Membership membership) {
 
-        Long membershipId = membership.getId() == null
-                ? ++membershipSequence
-                : membership.getId();
+        Long membershipId = membership.getId() == null ? ++membershipSequence : membership.getId();
 
         List<Payment> payments = membership.getPayments()
                 .stream()
-                .map(this::assignPaymentId)
+                .map((Payment payment)-> assignPaymentId(payment))
                 .toList();
 
         Membership savedMembership = new Membership(
@@ -48,9 +46,9 @@ public class InMemoryMembershipRepository implements MembershipRepository {
     public Optional<Membership> findCurrentByClientId(long clientId) {
         return memberships.values()
                 .stream()
-                .filter(m -> m.getClientId() == clientId)
-                .filter(m -> m.getMembershipStatus() != MembershipStatus.CANCELLED)
-                .filter(m -> m.getMembershipStatus() != MembershipStatus.USED)
+                .filter((Membership membership) -> membership.getClientId() == clientId)
+                .filter(membership -> membership.getMembershipStatus() != MembershipStatus.CANCELLED)
+                .filter(membership -> membership.getMembershipStatus() != MembershipStatus.USED)
                 .max(Comparator.comparing((Membership membership) -> membership.getId()));
     }
 
@@ -58,7 +56,7 @@ public class InMemoryMembershipRepository implements MembershipRepository {
     public List<Membership> findAllByClientId(long clientId) {
         return memberships.values()
                 .stream()
-                .filter(m -> m.getClientId() == clientId)
+                .filter((Membership membership) -> membership.getClientId() == clientId)
                 .toList();
     }
 

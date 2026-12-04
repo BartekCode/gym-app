@@ -7,7 +7,7 @@ import pl.fitness.application.dto.UpdateClient;
 import java.util.List;
 
 public interface ClientUseCase {
-    Long register(RegisterClient registerClient);
+    long register(RegisterClient registerClient);
     void activate(long clientId);
     void block(long clientId);
     void unblock(long clientId);

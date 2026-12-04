@@ -40,7 +40,7 @@ public class ClientCliController {
                 password
         );
 
-        Long clientId = clientUseCase.register(command);
+        long clientId = clientUseCase.register(command);
 
         System.out.println("Zarejestrowano klienta. ID: " + clientId);
     }

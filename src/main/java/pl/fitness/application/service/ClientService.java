@@ -17,7 +17,7 @@ public class ClientService implements ClientUseCase {
     }
 
     @Override
-    public Long register(RegisterClient command) {
+    public long register(RegisterClient command) {
         String email = command.email()
                 .strip()
                 .toLowerCase();
