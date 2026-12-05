@@ -1,5 +1,6 @@
 package pl.fitness.adapter.cli.in;
 
+import pl.fitness.application.dto.AccessEntryView;
 import pl.fitness.application.port.in.AccessUseCase;
 
 import java.util.Scanner;
@@ -33,7 +34,7 @@ public class AccessCliController {
     }
 
     public void findAccessHistory(long clientId) {
-        for (var entry : accessUseCase.findAccessHistory(clientId)) {
+        for (AccessEntryView entry : accessUseCase.findAccessHistory(clientId)) {
             String status;
             if (entry.granted()) {
                 status = "PRZYZNANO";

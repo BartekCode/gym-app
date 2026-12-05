@@ -63,8 +63,13 @@ public abstract class DemoData {
                 TEST_CLIENT_PASSWORD, 1L, ClientStatus.ACTIVE
         );
 
-        System.out.println("===== TEST EQUALS I HASHCODE =====");
-        System.out.println("Equals: " + client1.equals(client2));
-        System.out.println("HashCode: " + (client1.hashCode() == client2.hashCode()));
+        if (!client1.equals(client2)) {
+            throw new IllegalStateException("Klienci z tym samym ID powinni być równi");
+        }
+
+        if (client1.hashCode() != client2.hashCode()) {
+            throw new IllegalStateException("Równi klienci powinni mieć ten sam hashCode");
+        }
+
     }
 }

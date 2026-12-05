@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="773" viewBox="0 0 1040 773" role="img" aria-labelledby="title description">
+<title id="title">Od zakupu do wejścia</title>
+<desc id="description">Klient kupuje karnet. Pracownik potwierdza płatność lub zostawia ją oczekującą. Rejestracja wejścia sprawdza konto i karnet, a następnie zapisuje zgodę albo odmowę.</desc>
+<defs>
+  <marker id="arrow" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1L9 5L1 9Z" fill="#536782"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: system-ui, 'Segoe UI', sans-serif; fill: #192a41; }
+  .title { font-size: 30px; font-weight: 720; }
+  .subtitle { font-size: 16px; fill: #455b75; }
+  .role { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; fill: inherit; }
+  .box { font-size: 20px; font-weight: 680; }
+  .detail { font-size: 14px; fill: #3c526d; }
+  .tag { font-size: 13px; font-weight: 650; fill: #415975; }
+  .edge { stroke: #536782; stroke-width: 1.8; stroke-linejoin: round; fill: none; }
+</style>
+<rect width="1040" height="773" rx="19" fill="#f3f6fb"/>
+<text x="52" y="54" class="title">Od zakupu do wejścia</text>
+<text x="52" y="83" class="subtitle">Co robi klient, co zatwierdza pracownik i kiedy program zapisuje wizytę.</text>
+<path d="M 376 201 V 221" class="edge" marker-end="url(#arrow)"/>
+<path d="M 376 313 V 333" class="edge" marker-end="url(#arrow)"/>
+<path d="M 376 433 V 471" class="edge" marker-end="url(#arrow)"/>
+<path d="M 376 571 V 627" class="edge" marker-end="url(#arrow)"/>
+<path d="M 662 383 H 716" class="edge" marker-end="url(#arrow)"/>
+<path d="M 662 523 H 846 V 627" class="edge" marker-end="url(#arrow)"/>
+<rect x="90" y="111" width="572" height="90" rx="14" fill="#eaf0ff" stroke="#9db4ec" stroke-width="1.5"/>
+<text x="108" y="134" class="role" fill="#254985">KLIENT · OPCJA 4</text>
+<text x="108" y="160" class="box">Wybiera plan i metodę zapłaty</text>
+<text x="108" y="183" class="detail">Aktywne konto jest warunkiem zakupu.</text>
+<rect x="90" y="221" width="572" height="92" rx="14" fill="#fff4d8" stroke="#deb96a" stroke-width="1.5"/>
+<text x="108" y="244" class="role" fill="#694600">APLIKACJA</text>
+<text x="108" y="270" class="box">Tworzy karnet i oczekującą płatność</text>
+<text x="108" y="293" class="detail">PENDING · karnet jeszcze nie daje prawa wejścia.</text>
+<rect x="90" y="333" width="572" height="100" rx="14" fill="#eaf0ff" stroke="#9db4ec" stroke-width="1.5"/>
+<text x="108" y="356" class="role" fill="#254985">PRACOWNIK · OPCJA 10</text>
+<text x="108" y="382" class="box">Potwierdza otrzymanie pełnej kwoty</text>
+<text x="108" y="405" class="detail">Po „T” płatność ma stan PAID, a karnet staje się ACTIVE.</text>
+<rect x="716" y="333" width="272" height="100" rx="14" fill="#fff4d8" stroke="#deb96a" stroke-width="1.5"/>
+<text x="734" y="356" class="role" fill="#694600">ODPOWIEDŹ INNA NIŻ „T”</text>
+<text x="734" y="382" class="box">Płatność oczekuje</text>
+<text x="734" y="405" class="detail">Brak aktywacji karnetu.</text>
+<rect x="90" y="471" width="572" height="100" rx="14" fill="#eaf0ff" stroke="#9db4ec" stroke-width="1.5"/>
+<text x="108" y="494" class="role" fill="#254985">PRACOWNIK · OPCJA 12</text>
+<text x="108" y="520" class="box">Rejestruje próbę wejścia</text>
+<text x="108" y="543" class="detail">Czy konto jest aktywne, a karnet jest dziś ważny?</text>
+<rect x="359" y="437" width="34" height="22" rx="8" fill="#f3f6fb"/><text x="376" y="452" class="tag" text-anchor="middle">T</text>
+<rect x="348" y="585" width="56" height="22" rx="8" fill="#f3f6fb"/><text x="376" y="600" class="tag" text-anchor="middle">TAK</text>
+<rect x="818" y="583" width="56" height="22" rx="8" fill="#f3f6fb"/><text x="846" y="598" class="tag" text-anchor="middle">NIE</text>
+<rect x="90" y="627" width="572" height="94" rx="14" fill="#e4f6ed" stroke="#9acdb2" stroke-width="1.5"/>
+<text x="108" y="650" class="role" fill="#205941">WYNIK · ZAPIS W HISTORII</text>
+<text x="108" y="676" class="box">Dostęp przyznany</text>
+<text x="108" y="699" class="detail">Karnet jednorazowy przechodzi w stan USED.</text>
+<rect x="716" y="627" width="272" height="94" rx="14" fill="#fae9e9" stroke="#dca4a7" stroke-width="1.5"/>
+<text x="734" y="650" class="role" fill="#842e38">WYNIK · ZAPIS W HISTORII</text>
+<text x="734" y="676" class="box">Odmowa dostępu</text>
+<text x="734" y="699" class="detail">Wejście nie zostało przyznane.</text>
+<text x="90" y="751" class="detail">Pracownik otwiera historię prób wejścia w opcji 16.</text>
+</svg>
