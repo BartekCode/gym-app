@@ -102,6 +102,11 @@ public class CliConfiguration {
         DemoData.registerEmployees(employeeService);
         DemoData.registerClients(clientService);
         DemoData.verifyEquality();
+
+        DemoData.testClientFlow(clientService);
+        DemoData.testMembershipFlow(membershipUseCase);
+        DemoData.testAccessFlow(accessUseCase);
+
         return cliMenu;
     }
 }

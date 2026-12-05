@@ -1,11 +1,17 @@
 package pl.fitness.bootstrap.cli;
 
+import pl.fitness.application.dto.PurchaseMembership;
 import pl.fitness.application.dto.RegisterClient;
 import pl.fitness.application.dto.RegisterEmployee;
+import pl.fitness.application.dto.UpdateClient;
+import pl.fitness.application.port.in.AccessUseCase;
 import pl.fitness.application.port.in.ClientUseCase;
 import pl.fitness.application.port.in.EmployeeUseCase;
+import pl.fitness.application.port.in.MembershipUseCase;
 import pl.fitness.domain.model.client.Client;
 import pl.fitness.domain.model.client.ClientStatus;
+import pl.fitness.domain.model.membership.MembershipType;
+import pl.fitness.domain.model.payment.PaymentMethod;
 
 public abstract class DemoData {
     private static final String TEST_CLIENT_PASSWORD = "test123";
@@ -71,5 +77,46 @@ public abstract class DemoData {
             throw new IllegalStateException("Równi klienci powinni mieć ten sam hashCode");
         }
 
+    }
+
+    public static void testClientFlow(ClientUseCase clientService) {
+        clientService.update(new UpdateClient(
+                1L, "Adam", "Nowak", "adam@fitness.test"
+        ));
+
+        clientService.update(new UpdateClient(
+                2L, "Anna", "Wiśniewska", "anna@fitness.test"
+        ));
+
+        clientService.findAll();
+    }
+
+    public static void testMembershipFlow(MembershipUseCase membershipService) {
+        membershipService.purchase(new PurchaseMembership(
+                1L, MembershipType.MONTHLY, PaymentMethod.CARD
+        ));
+
+        membershipService.purchase(new PurchaseMembership(
+                2L, MembershipType.YEARLY, PaymentMethod.CASH
+        ));
+
+        membershipService.confirmPayment(1L);
+        membershipService.confirmPayment(2L);
+
+        membershipService.findMembershipByClientId(1L);
+        membershipService.findMembershipByClientId(2L);
+
+        membershipService.findPaymentsByClientId(1L);
+        membershipService.findPaymentsByClientId(2L);
+
+        membershipService.findAllMembershipPlans();
+    }
+
+    public static void testAccessFlow(AccessUseCase accessService) {
+        accessService.registerEntry(1L);
+        accessService.registerEntry(2L);
+
+        accessService.findAccessHistory(1L);
+        accessService.findAccessHistory(2L);
     }
 }
