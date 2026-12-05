@@ -77,11 +77,19 @@ W obu panelach `0` wylogowuje użytkownika i wraca do menu startowego. Klient wy
 
 ![Statusy karnetu i przejścia przy zapłacie, zamrożeniu, odmrożeniu, zużyciu i anulowaniu](docs/diagrams/statusy-karnetu.svg)
 
-## Jak kod wykonuje operację
+## Architektura
 
-![Przepływ wywołania między kontrolerem CLI, serwisem, modelem, repozytorium i DTO](docs/diagrams/przeplyw-w-aplikacji.svg)
+Gym App ma **podział na warstwy inspirowany architekturą portów i adapterów**, nazywaną też heksagonalną. Chodzi o oddzielenie logiki aplikacji od sposobu, w jaki użytkownik z niej korzysta, oraz od miejsca przechowywania danych. **Port** to interfejs w kodzie aplikacji. **Adapter** łączy ją z konkretnym sposobem obsługi, np. z konsolą albo repozytorium w pamięci.
 
-Przykład zakupu: `ClientMenu` przekazuje ID zalogowanego klienta do `MembershipCliController.purchase()`. Kontroler odczytuje plan i metodę zapłaty, a następnie tworzy rekord `PurchaseMembership`. `MembershipService.purchase()` sprawdza konto i poprzedni karnet, tworzy `Membership` z oczekującym `Payment` i zapisuje go w `MembershipRepository`. Implementację repozytorium program wybiera przy starcie w `CliConfiguration`.
+![Architektura Gym App na przykładzie zakupu: zależności między kontrolerem, portami, serwisem, modelem i repozytorium](docs/diagrams/architektura.svg)
+
+Na diagramie strzałki pokazują, **której klasy lub interfejsu używa dany fragment kodu**. Linie przerywane oznaczają implementację interfejsu. Dla czytelności diagram pokazuje zależności najważniejsze przy zakupie karnetu.
+
+### Po co ten podział w projekcie
+
+- **Port wejściowy opisuje dostępne operacje.** `MembershipCliController` pobiera dane z konsoli i wywołuje `MembershipUseCase`. Konkretne działanie wykonuje `MembershipService`, który implementuje ten interfejs. Kontroler może zająć się komunikatami i wprowadzaniem danych, a serwis przebiegiem zakupu.
+- **Model domenowy skupia reguły biznesowe.** `Membership` sprawdza, czy karnet jest ważny, czy blokuje nowy zakup i jak zmienia się jego stan po zapłacie. Te reguły można prześledzić bez czytania menu i kodu wyświetlającego komunikaty.
+- **Port wyjściowy opisuje potrzebny dostęp do danych.** `MembershipService` używa interfejsu `MembershipRepository`. Przy uruchomieniu `CliConfiguration` przekazuje mu implementację `InMemoryMembershipRepository`. Gdyby kiedyś trzeba było dodać trwały zapis, można przygotować inne repozytorium pod tym samym kontraktem. Obecna wersja używa map w pamięci.
 
 | Pakiet pod `pl.fitness` | Odpowiedzialność |
 |---|---|
@@ -91,6 +99,12 @@ Przykład zakupu: `ClientMenu` przekazuje ID zalogowanego klienta do `Membership
 | `application.port.out` i `adapter.cli.out` | Interfejsy definiują zapis i wyszukiwanie. Implementacje `InMemory…Repository` zapisują obiekty w mapach i nadają identyfikatory. |
 | `domain.model` i `domain.exception` | Tu są osoby, karnety, płatności i reguły zmiany ich stanu. Własne wyjątki opisują m.in. brak klienta lub pracownika. |
 | `application.dto` | Rekordy przekazują dane wejściowe lub wyniki do wyświetlenia. Np. `ClientDetails` zawiera dane klienta potrzebne w menu bez jego hasła. |
+
+### Jak kod wykonuje pojedynczą operację
+
+![Przepływ wywołania między kontrolerem CLI, serwisem, modelem, repozytorium i DTO](docs/diagrams/przeplyw-w-aplikacji.svg)
+
+Przykład zakupu: `ClientMenu` przekazuje ID zalogowanego klienta do `MembershipCliController.purchase()`. Kontroler odczytuje plan i metodę zapłaty, a następnie tworzy rekord `PurchaseMembership`. `MembershipService.purchase()` sprawdza konto i poprzedni karnet, tworzy `Membership` z oczekującym `Payment` i zapisuje go przez `MembershipRepository`.
 
 ## Elementy Javy wymienione w mailu
 
