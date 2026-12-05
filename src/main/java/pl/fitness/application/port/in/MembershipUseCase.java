@@ -13,8 +13,6 @@ public interface MembershipUseCase {
     void purchase(PurchaseMembership command);
     void confirmPayment(long clientId);
     void extend(long clientId, PaymentMethod paymentMethod);
-    void suspend(long clientId);
-    void resume(long clientId);
     List<MembershipPlanView> findAllMembershipPlans();
     MembershipDetails findMembershipByClientId(long clientId);
     List<PaymentView> findPaymentsByClientId(long clientId);

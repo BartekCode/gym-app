@@ -104,16 +104,6 @@ public class MembershipCliController {
         System.out.println("Oczekiwanie na płatność za przedłużenie");
     }
 
-    public void suspend(long clientId) {
-        membershipUseCase.suspend(clientId);
-        System.out.println("Karnet został zamrożony");
-    }
-
-    public void resume(long clientId) {
-        membershipUseCase.resume(clientId);
-        System.out.println("Karnet został odmrożony");
-    }
-
     private long readClientId() {
         System.out.print("Podaj ID klienta: ");
         return Long.parseLong(scanner.nextLine().strip());

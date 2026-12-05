@@ -86,22 +86,6 @@ public class MembershipService implements MembershipUseCase {
     }
 
     @Override
-    public void suspend(long clientId) {
-        Membership membership = getMembership(clientId);
-
-        membership.suspend(LocalDate.now());
-
-        membershipRepository.save(membership);
-    }
-
-    @Override
-    public void resume(long clientId) {
-        Membership membership = getMembership(clientId);
-        membership.resume(LocalDate.now());
-        membershipRepository.save(membership);
-    }
-
-    @Override
     public BigDecimal cancelMembership(long clientId) {
         Membership membership = getMembership(clientId);
 
@@ -185,7 +169,6 @@ public class MembershipService implements MembershipUseCase {
                 membership.getMembershipPlan().price(),
                 membership.getValidFrom(),
                 membership.getValidUntil(),
-                membership.getSuspendedAt(),
                 membership.isValid(LocalDate.now())
         );
     }

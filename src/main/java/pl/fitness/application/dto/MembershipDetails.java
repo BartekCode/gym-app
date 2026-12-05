@@ -13,7 +13,6 @@ public record MembershipDetails(
         BigDecimal price,
         LocalDate validFrom,
         LocalDate validUntil,
-        LocalDate suspendedAt,
         boolean valid
 ) {
 
@@ -26,15 +25,13 @@ public record MembershipDetails(
                         Cena: %s PLN
                         Ważny od: %s
                         Ważny do: %s
-                        Zamrożony od: %s
                         Czy ważny: %s
                         """,
                 membershipType,
-                membershipStatus,
+                displayStatus(),
                 price,
                 validFrom,
                 validUntil,
-                suspendAtString(suspendedAt),
                 isValidString(valid)
         );
     }
@@ -47,11 +44,12 @@ public record MembershipDetails(
         }
     }
 
-    private String suspendAtString(LocalDate date) {
-        if (date == null) {
-            return "-";
-        } else {
-            return date.toString();
+    private String displayStatus() {
+        if (membershipStatus == MembershipStatus.ACTIVE
+                && !LocalDate.now().isBefore(validUntil)) {
+            return "EXPIRED";
         }
+
+        return membershipStatus.name();
     }
 }

@@ -70,30 +70,30 @@ public class Payment {
         return status == PaymentStatus.PAID;
     }
 
-    public BigDecimal refund(LocalDate from, LocalDate to, LocalDate now) {
-        if (status != PaymentStatus.PAID) {
+    public BigDecimal refund(
+            LocalDate paidPeriodStart,
+            int durationDays,
+            LocalDate today
+    ) {
+        if (!isPaid()) {
             throw new IllegalStateException("Można zwrócić tylko opłaconą płatność");
         }
 
-        long totalDays = to.toEpochDay() - from.toEpochDay();
+        long paidPeriodEndEpochDay = paidPeriodStart.toEpochDay() + durationDays;
 
-        if (totalDays <= 0) {
-            throw new IllegalArgumentException("Niepoprawny okres ważności karnetu");
+        long daysToRefund = paidPeriodEndEpochDay - today.toEpochDay();
+
+        if (daysToRefund < 0) {
+            daysToRefund = 0;
         }
 
-        long daysLeft = to.toEpochDay() - now.toEpochDay();
-
-        if (daysLeft < 0) {
-            daysLeft = 0;
-        }
-
-        if (daysLeft > totalDays) {
-            daysLeft = totalDays;
+        if (daysToRefund > durationDays) {
+            daysToRefund = durationDays;
         }
 
         BigDecimal refundAmount = amount
-                .multiply(BigDecimal.valueOf(daysLeft))
-                .divide(BigDecimal.valueOf(totalDays), 2, RoundingMode.HALF_UP);
+                .multiply(BigDecimal.valueOf(daysToRefund))
+                .divide(BigDecimal.valueOf(durationDays), 2, RoundingMode.HALF_UP);
 
         if (refundAmount.compareTo(BigDecimal.ZERO) > 0) {
             this.status = PaymentStatus.REFUNDED;

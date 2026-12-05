@@ -78,20 +78,16 @@ public class ClientMenu extends Menu {
         } else if ("6".equals(option)) {
             membershipController.extend(clientId);
         } else if ("7".equals(option)) {
-            membershipController.suspend(clientId);
-        } else if ("8".equals(option)) {
-            membershipController.resume(clientId);
-        } else if ("9".equals(option)) {
             membershipController.cancelMembership(clientId);
-        } else if ("10".equals(option)) {
+        } else if ("8".equals(option)) {
             membershipController.cancelPayment(clientId);
-        } else if ("11".equals(option)) {
+        } else if ("9".equals(option)) {
             membershipController.findPaymentsByClientId(clientId);
-        } else if ("12".equals(option)) {
+        } else if ("10".equals(option)) {
             membershipController.findMembershipHistory(clientId);
-        } else if ("13".equals(option)) {
+        } else if ("11".equals(option)) {
             accessController.findAccessHistory(clientId);
-        } else if ("14".equals(option)) {
+        } else if ("12".equals(option)) {
             accessController.canEnter(clientId);
         } else {
             System.out.println("Niepoprawna opcja");

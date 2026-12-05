@@ -34,8 +34,7 @@ public class InMemoryMembershipRepository implements MembershipRepository {
                 membership.getMembershipStatus(),
                 membership.getValidFrom(),
                 membership.getValidUntil(),
-                payments,
-                membership.getSuspendedAt()
+                payments
         );
         memberships.put(membershipId, savedMembership);
 

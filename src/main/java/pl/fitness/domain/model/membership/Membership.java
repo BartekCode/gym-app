@@ -18,7 +18,6 @@ public class Membership {
     private LocalDate validFrom;
     private LocalDate validUntil;
     private final List<Payment> payments;
-    private LocalDate suspendedAt;
 
     public Membership(Long clientId, MembershipPlan membershipPlan) {
         this.id = null;
@@ -35,8 +34,7 @@ public class Membership {
             MembershipStatus membershipStatus,
             LocalDate validFrom,
             LocalDate validUntil,
-            List<Payment> payments,
-            LocalDate suspendedAt
+            List<Payment> payments
     ) {
         this.id = id;
         this.clientId = clientId;
@@ -45,7 +43,6 @@ public class Membership {
         this.validFrom = validFrom;
         this.validUntil = validUntil;
         this.payments = new ArrayList<>(payments);
-        this.suspendedAt = suspendedAt;
 
     }
 
@@ -55,10 +52,6 @@ public class Membership {
 
     public Long getClientId() {
         return clientId;
-    }
-
-    public LocalDate getSuspendedAt() {
-        return suspendedAt;
     }
 
     public MembershipPlan getMembershipPlan() {
@@ -95,39 +88,6 @@ public class Membership {
         this.validUntil = activationDate.plusDays(membershipPlan.durationDays());
     }
 
-    public void resume(LocalDate date) {
-        if (membershipStatus != MembershipStatus.SUSPENDED) {
-            throw new IllegalStateException("Karnet nie jest zawieszony");
-        }
-
-        if (date.isBefore(suspendedAt)) {
-            throw new IllegalArgumentException("Niepoprawna data wznowienia");
-        }
-
-        long suspendedDays = date.toEpochDay() - suspendedAt.toEpochDay();
-
-        this.validUntil = validUntil.plusDays(suspendedDays);
-        this.suspendedAt = null;
-        this.membershipStatus = MembershipStatus.ACTIVE;
-    }
-
-    public void suspend(LocalDate suspendDate) {
-        if (isSingleEntry()) {
-            throw new IllegalStateException("Operacja niedostępna dla karnetu jednorazowego");
-        }
-
-        if (!isValid(suspendDate)) {
-            throw new IllegalStateException("Można zawiesić tylko ważny karnet");
-        }
-
-        if (hasPendingPayment()) {
-            throw new IllegalStateException("Najpierw rozlicz oczekującą płatność");
-        }
-
-        this.suspendedAt = suspendDate;
-        this.membershipStatus = MembershipStatus.SUSPENDED;
-    }
-
     public BigDecimal cancel() {
         if (membershipStatus == MembershipStatus.USED) {
             throw new IllegalStateException("Nie można anulować wykorzystanego karnetu");
@@ -142,7 +102,7 @@ public class Membership {
                 .max(Comparator.comparing(payment -> payment.getCreatedAt()))
                 .map(payment -> payment.refund(
                         validUntil.minusDays(membershipPlan.durationDays()),
-                        validUntil,
+                        membershipPlan.durationDays(),
                         LocalDate.now()
                 ))
                 .orElse(BigDecimal.ZERO);
@@ -152,7 +112,6 @@ public class Membership {
                 .forEach(payment -> payment.cancel());
 
         this.membershipStatus = MembershipStatus.CANCELLED;
-        this.suspendedAt = null;
         return refundAmount;
     }
 
@@ -174,7 +133,7 @@ public class Membership {
         }
 
         LocalDate baseDate;
-        if (validUntil.isBefore(confirmationDate)){
+        if (validUntil.isBefore(confirmationDate)) {
             baseDate = confirmationDate;
         } else {
             baseDate = validUntil;
@@ -198,9 +157,7 @@ public class Membership {
     }
 
     public boolean blocksNewPurchase(LocalDate date) {
-        return isValid(date)
-                || membershipStatus == MembershipStatus.SUSPENDED
-                || hasPendingPayment();
+        return isValid(date) || hasPendingPayment();
     }
 
     private boolean hasPendingPayment() {
