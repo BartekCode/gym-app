@@ -27,7 +27,9 @@ public abstract class Menu {
 
                 handleOption(option);
 
-            } catch (IllegalArgumentException | IllegalStateException e) {
+            } catch (IllegalArgumentException e) {
+                System.out.println("Błąd: " + e.getMessage());
+            } catch (IllegalStateException e) {
                 System.out.println("Błąd: " + e.getMessage());
             }
         }
