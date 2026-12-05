@@ -38,11 +38,6 @@ public class InMemoryMembershipRepository implements MembershipRepository {
     }
 
     @Override
-    public Optional<Membership> findById(long id) {
-        return Optional.ofNullable(memberships.get(id));
-    }
-
-    @Override
     public Optional<Membership> findCurrentByClientId(long clientId) {
         return memberships.values()
                 .stream()

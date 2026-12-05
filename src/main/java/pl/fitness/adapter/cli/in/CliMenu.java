@@ -49,11 +49,14 @@ public class CliMenu extends Menu {
 
     @Override
     protected void handleOption(String option) {
-        switch (option) {
-            case "1" -> loginClient();
-            case "2" -> loginEmployee();
-            case "3" -> clientController.register();
-            default -> System.out.println("Niepoprawna opcja");
+        if ("1".equals(option)) {
+            loginClient();
+        } else if ("2".equals(option)) {
+            loginEmployee();
+        } else if ("3".equals(option)) {
+            clientController.register();
+        } else {
+            System.out.println("Niepoprawna opcja");
         }
     }
 

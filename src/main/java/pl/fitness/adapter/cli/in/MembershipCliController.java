@@ -19,7 +19,8 @@ public class MembershipCliController {
 
     public MembershipCliController(
             Scanner scanner,
-            MembershipUseCase membershipUseCase) {
+            MembershipUseCase membershipUseCase
+    ) {
 
         this.scanner = scanner;
         this.membershipUseCase = membershipUseCase;
@@ -174,7 +175,6 @@ public class MembershipCliController {
         }
 
         System.out.println("===== HISTORIA CZŁONKOSTWA =====");
-        history
-                .forEach(m -> System.out.println(m));
+        history.forEach(m -> System.out.println(m));
     }
 }

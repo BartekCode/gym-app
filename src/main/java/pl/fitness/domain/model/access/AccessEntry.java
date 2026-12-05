@@ -12,7 +12,8 @@ public record AccessEntry(
     public AccessEntry(
             long clientId,
             LocalDateTime attemptedAt,
-            boolean granted) {
+            boolean granted
+    ) {
         this(null, clientId, attemptedAt, granted);
     }
 }
