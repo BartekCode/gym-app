@@ -19,12 +19,13 @@ public class AccessCliController {
 
     public void registerEntry() {
 
-        boolean granted =
-                accessUseCase.registerEntry(readClientId());
+        boolean granted = accessUseCase.registerEntry(readClientId());
 
-        System.out.println(granted
-                ? "Dostęp przyznany"
-                : "Odmowa dostępu");
+        if (granted) {
+            System.out.println("Dostęp przyznany");
+        } else {
+            System.out.println("Odmowa dostępu");
+        }
     }
 
     public void findAccessHistory() {
@@ -32,13 +33,17 @@ public class AccessCliController {
     }
 
     public void findAccessHistory(long clientId) {
-        accessUseCase.findAccessHistory(clientId)
-                .forEach(entry -> System.out.printf(
-                        "%s | %s | %s%n",
-                        entry.id(),
-                        entry.attemptedAt(),
-                        entry.granted() ? "PRZYZNANO" : "ODMOWA"
-                ));
+        for (var entry : accessUseCase.findAccessHistory(clientId)) {
+            String status;
+            if (entry.granted()) {
+                status = "PRZYZNANO";
+            } else {
+                status = "ODMOWA";
+            }
+
+            System.out.printf("%s | %s | %s%n",
+                    entry.id(), entry.attemptedAt(), status);
+        }
     }
 
     public void canEnter() {
@@ -48,9 +53,11 @@ public class AccessCliController {
     public void canEnter(long clientId) {
         boolean granted = accessUseCase.canEnter(clientId);
 
-        System.out.println(granted
-                ? "Klient może wejść na siłownię"
-                : "Klient nie może wejść na siłownię");
+        if (granted) {
+            System.out.println("Klient może wejść na siłownię");
+        } else {
+            System.out.println("Klient nie może wejść na siłownię");
+        }
     }
 
     private long readClientId() {

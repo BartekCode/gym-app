@@ -124,7 +124,7 @@ public class MembershipService implements MembershipUseCase {
     public List<MembershipPlanView> findAllMembershipPlans() {
         return membershipPlans.values()
                 .stream()
-                .map(plan -> new MembershipPlanView(plan.membershipType(), plan.price(), plan.duration()))
+                .map(plan -> new MembershipPlanView(plan.membershipType(), plan.price(), plan.durationDays()))
                 .toList();
     }
 

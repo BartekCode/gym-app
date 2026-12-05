@@ -15,7 +15,12 @@ public class InMemoryMembershipRepository implements MembershipRepository {
     @Override
     public Membership save(Membership membership) {
 
-        Long membershipId = membership.getId() == null ? ++membershipSequence : membership.getId();
+        Long membershipId;
+        if (membership.getId() == null) {
+            membershipId = ++membershipSequence;
+        } else {
+            membershipId = membership.getId();
+        }
 
         List<Payment> payments = membership.getPayments()
                 .stream()

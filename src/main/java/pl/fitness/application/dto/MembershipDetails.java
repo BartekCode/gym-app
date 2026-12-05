@@ -20,22 +20,38 @@ public record MembershipDetails(
     @Override
     public String toString() {
         return String.format("""
-            ===== SZCZEGÓŁY KARNETU =====
-            Rodzaj: %s
-            Status: %s
-            Cena: %s PLN
-            Ważny od: %s
-            Ważny do: %s
-            Zamrożony od: %s
-            Czy ważny: %s
-            """,
+                        ===== SZCZEGÓŁY KARNETU =====
+                        Rodzaj: %s
+                        Status: %s
+                        Cena: %s PLN
+                        Ważny od: %s
+                        Ważny do: %s
+                        Zamrożony od: %s
+                        Czy ważny: %s
+                        """,
                 membershipType,
                 membershipStatus,
                 price,
                 validFrom,
                 validUntil,
-                suspendedAt == null ? "-" : suspendedAt,
-                valid ? "TAK" : "NIE"
+                suspendAtString(suspendedAt),
+                isValidString(valid)
         );
+    }
+
+    private String isValidString(boolean valid) {
+        if (valid) {
+            return "TAK";
+        } else {
+            return "NIE";
+        }
+    }
+
+    private String suspendAtString(LocalDate date) {
+        if (date == null) {
+            return "-";
+        } else {
+            return date.toString();
+        }
     }
 }

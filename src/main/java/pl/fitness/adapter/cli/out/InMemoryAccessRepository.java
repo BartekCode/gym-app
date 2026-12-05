@@ -16,7 +16,7 @@ public class InMemoryAccessRepository implements AccessRepository {
     @Override
     public AccessEntry save(AccessEntry entry) {
         AccessEntry savedEntry = new AccessEntry(
-                entry.id() == null ? ++sequence : entry.id(),
+                shouldBe3Argument(entry.id()),
                 entry.clientId(),
                 entry.attemptedAt(),
                 entry.granted()
@@ -34,5 +34,13 @@ public class InMemoryAccessRepository implements AccessRepository {
                 .filter((AccessEntry entry) -> entry.clientId() == clientId)
                 .sorted(Comparator.comparing((AccessEntry entry) -> entry.attemptedAt()).reversed())
                 .toList();
+    }
+
+    private long shouldBe3Argument(Long id){
+        if (id == null) {
+            return  ++sequence;
+        } else {
+            return id;
+        }
     }
 }

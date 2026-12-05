@@ -81,7 +81,7 @@ public class Membership {
         return List.copyOf(payments);
     }
 
-    private void activate(LocalDate date) {
+    private void activate(LocalDate activationDate) {
         if (membershipStatus != MembershipStatus.PENDING) {
             throw new IllegalStateException("Nie można aktywować karnetu");
         }
@@ -91,8 +91,8 @@ public class Membership {
         }
 
         this.membershipStatus = MembershipStatus.ACTIVE;
-        this.validFrom = date;
-        this.validUntil = date.plus(membershipPlan.duration());
+        this.validFrom = activationDate;
+        this.validUntil = activationDate.plusDays(membershipPlan.durationDays());
     }
 
     public void resume(LocalDate date) {
@@ -111,12 +111,12 @@ public class Membership {
         this.membershipStatus = MembershipStatus.ACTIVE;
     }
 
-    public void suspend(LocalDate date) {
+    public void suspend(LocalDate suspendDate) {
         if (isSingleEntry()) {
             throw new IllegalStateException("Operacja niedostępna dla karnetu jednorazowego");
         }
 
-        if (!isValid(date)) {
+        if (!isValid(suspendDate)) {
             throw new IllegalStateException("Można zawiesić tylko ważny karnet");
         }
 
@@ -124,7 +124,7 @@ public class Membership {
             throw new IllegalStateException("Najpierw rozlicz oczekującą płatność");
         }
 
-        this.suspendedAt = date;
+        this.suspendedAt = suspendDate;
         this.membershipStatus = MembershipStatus.SUSPENDED;
     }
 
@@ -141,7 +141,7 @@ public class Membership {
                 .filter((Payment payment) -> payment.isPaid())
                 .max(Comparator.comparing(payment -> payment.getCreatedAt()))
                 .map(payment -> payment.refund(
-                        validUntil.minus(membershipPlan.duration()),
+                        validUntil.minusDays(membershipPlan.durationDays()),
                         validUntil,
                         LocalDate.now()
                 ))
@@ -156,7 +156,7 @@ public class Membership {
         return refundAmount;
     }
 
-    private void extend(Payment payment, LocalDate date) {
+    private void extend(Payment payment, LocalDate confirmationDate) {
         if (isSingleEntry()) {
             throw new IllegalStateException("Operacja niedostępna dla karnetu jednorazowego");
         }
@@ -173,14 +173,19 @@ public class Membership {
             throw new IllegalStateException("Nie można przedłużyć karnetu");
         }
 
-        LocalDate baseDate = validUntil.isBefore(date) ? date : validUntil;
+        LocalDate baseDate;
+        if (validUntil.isBefore(confirmationDate)){
+            baseDate = confirmationDate;
+        } else {
+            baseDate = validUntil;
+        }
 
-        LocalDate newValidUntil = baseDate.plus(membershipPlan.duration());
+        LocalDate newValidUntil = baseDate.plusDays(membershipPlan.durationDays());
 
         payment.apply();
 
-        if (!date.isBefore(validUntil)) {
-            this.validFrom = date;
+        if (!confirmationDate.isBefore(validUntil)) {
+            this.validFrom = confirmationDate;
         }
 
         this.validUntil = newValidUntil;
@@ -206,7 +211,7 @@ public class Membership {
         return payments.stream().anyMatch((Payment payment) -> payment.canBeApplied());
     }
 
-    public Payment createPayment(
+    public void createPayment(
             PaymentMethod paymentMethod,
             LocalDateTime date) {
 
@@ -221,11 +226,9 @@ public class Membership {
         );
 
         payments.add(payment);
-
-        return payment;
     }
 
-    public void confirmPayment(LocalDate date) {
+    public void confirmPayment(LocalDate confirmationDate) {
         if (membershipStatus != MembershipStatus.PENDING && membershipStatus != MembershipStatus.ACTIVE) {
             throw new IllegalStateException("Nie można potwierdzić płatności");
         }
@@ -238,10 +241,10 @@ public class Membership {
         payment.confirm();
 
         if (membershipStatus == MembershipStatus.PENDING) {
-            activate(date);
+            activate(confirmationDate);
             payment.apply();
         } else {
-            extend(payment, date);
+            extend(payment, confirmationDate);
         }
     }
 

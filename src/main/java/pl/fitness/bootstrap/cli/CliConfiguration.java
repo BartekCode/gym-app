@@ -18,7 +18,6 @@ import pl.fitness.domain.model.membership.MembershipPlan;
 import pl.fitness.domain.model.membership.MembershipType;
 
 import java.math.BigDecimal;
-import java.time.Period;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -40,19 +39,19 @@ public class CliConfiguration {
                     new MembershipPlan(
                             MembershipType.SINGLE_ENTRY,
                             new BigDecimal("30.00"),
-                            Period.ofDays(1)
+                            1
                     ),
                     MembershipType.MONTHLY,
                     new MembershipPlan(
                             MembershipType.MONTHLY,
                             new BigDecimal("150.00"),
-                            Period.ofMonths(1)
+                            30
                     ),
                     MembershipType.YEARLY,
                     new MembershipPlan(
                             MembershipType.YEARLY,
                             new BigDecimal("1500.00"),
-                            Period.ofYears(1)
+                            365
                     )
             );
 

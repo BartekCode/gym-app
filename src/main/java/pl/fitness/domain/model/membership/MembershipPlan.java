@@ -1,24 +1,23 @@
 package pl.fitness.domain.model.membership;
 
 import java.math.BigDecimal;
-import java.time.Period;
 
 public record MembershipPlan(
         MembershipType membershipType,
         BigDecimal price,
-        Period duration
+        int durationDays
 ) {
-    public MembershipPlan(MembershipType membershipType, BigDecimal price, Period duration) {
+    public MembershipPlan(MembershipType membershipType, BigDecimal price, int durationDays) {
         if (price.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Cena musi być dodatnia");
         }
 
-        if (duration.isZero() || duration.isNegative()) {
-            throw new IllegalArgumentException("Niepoprawny okres ważności");
+        if (durationDays <= 0) {
+            throw new IllegalArgumentException("Okres ważności musi wynosić co najmniej 1 dzień");
         }
 
         this.membershipType = membershipType;
         this.price = price;
-        this.duration = duration;
+        this.durationDays = durationDays;
     }
 }
