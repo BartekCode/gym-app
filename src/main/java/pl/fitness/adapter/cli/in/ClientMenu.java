@@ -59,24 +59,42 @@ public class ClientMenu extends Menu {
 
     @Override
     protected void handleOption(String option) {
+        thisShouldHaveBeenASwitch(option);
+    }
+
+    private void thisShouldHaveBeenASwitch(String option) {
         long clientId = client.getId();
 
-        switch (option) {
-            case "1" -> clientController.findById(clientId);
-            case "2" -> clientController.update(clientId);
-            case "3" -> membershipController.findAllMembershipPlans();
-            case "4" -> membershipController.purchase(clientId);
-            case "5" -> membershipController.findMembershipByClientId(clientId);
-            case "6" -> membershipController.extend(clientId);
-            case "7" -> membershipController.suspend(clientId);
-            case "8" -> membershipController.resume(clientId);
-            case "9" -> membershipController.cancelMembership(clientId);
-            case "10" -> membershipController.cancelPayment(clientId);
-            case "11" -> membershipController.findPaymentsByClientId(clientId);
-            case "12" -> membershipController.findMembershipHistory(clientId);
-            case "13" -> accessController.findAccessHistory(clientId);
-            case "14" -> accessController.canEnter(clientId);
-            default -> System.out.println("Niepoprawna opcja");
+        if ("1".equals(option)) {
+            clientController.findById(clientId);
+        } else if ("2".equals(option)) {
+            clientController.update(clientId);
+        } else if ("3".equals(option)) {
+            membershipController.findAllMembershipPlans();
+        } else if ("4".equals(option)) {
+            membershipController.purchase(clientId);
+        } else if ("5".equals(option)) {
+            membershipController.findMembershipByClientId(clientId);
+        } else if ("6".equals(option)) {
+            membershipController.extend(clientId);
+        } else if ("7".equals(option)) {
+            membershipController.suspend(clientId);
+        } else if ("8".equals(option)) {
+            membershipController.resume(clientId);
+        } else if ("9".equals(option)) {
+            membershipController.cancelMembership(clientId);
+        } else if ("10".equals(option)) {
+            membershipController.cancelPayment(clientId);
+        } else if ("11".equals(option)) {
+            membershipController.findPaymentsByClientId(clientId);
+        } else if ("12".equals(option)) {
+            membershipController.findMembershipHistory(clientId);
+        } else if ("13".equals(option)) {
+            accessController.findAccessHistory(clientId);
+        } else if ("14".equals(option)) {
+            accessController.canEnter(clientId);
+        } else {
+            System.out.println("Niepoprawna opcja");
         }
     }
 }

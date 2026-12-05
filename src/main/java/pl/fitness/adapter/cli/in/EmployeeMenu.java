@@ -62,24 +62,44 @@ public class EmployeeMenu extends Menu {
 
     @Override
     protected void handleOption(String option) {
-        switch (option) {
-            case "1" -> clientController.register();
-            case "2" -> clientController.activate();
-            case "3" -> clientController.block();
-            case "4" -> clientController.unblock();
-            case "5" -> clientController.deactivate();
-            case "6" -> clientController.update();
-            case "7" -> clientController.findAll();
-            case "8" -> clientController.findById();
-            case "9" -> clientController.search();
-            case "10" -> membershipController.confirmPayment();
-            case "11" -> accessController.canEnter();
-            case "12" -> accessController.registerEntry();
-            case "13" -> membershipController.findMembershipByClientId();
-            case "14" -> membershipController.findMembershipHistory();
-            case "15" -> membershipController.findPaymentsByClientId();
-            case "16" -> accessController.findAccessHistory();
-            default -> System.out.println("Niepoprawna opcja");
+        thisShouldHaveBeenASwitch(option);
+    }
+
+    private void thisShouldHaveBeenASwitch(String option) {
+        if ("1".equals(option)) {
+            clientController.register();
+        } else if ("2".equals(option)) {
+            clientController.activate();
+        } else if ("3".equals(option)) {
+            clientController.block();
+        } else if ("4".equals(option)) {
+            clientController.unblock();
+        } else if ("5".equals(option)) {
+            clientController.deactivate();
+        } else if ("6".equals(option)) {
+            clientController.update();
+        } else if ("7".equals(option)) {
+            clientController.findAll();
+        } else if ("8".equals(option)) {
+            clientController.findById();
+        } else if ("9".equals(option)) {
+            clientController.search();
+        } else if ("10".equals(option)) {
+            membershipController.confirmPayment();
+        } else if ("11".equals(option)) {
+            accessController.canEnter();
+        } else if ("12".equals(option)) {
+            accessController.registerEntry();
+        } else if ("13".equals(option)) {
+            membershipController.findMembershipByClientId();
+        } else if ("14".equals(option)) {
+            membershipController.findMembershipHistory();
+        } else if ("15".equals(option)) {
+            membershipController.findPaymentsByClientId();
+        } else if ("16".equals(option)) {
+            accessController.findAccessHistory();
+        } else {
+            System.out.println("Niepoprawna opcja");
         }
     }
 }
