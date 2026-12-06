@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface ClientRepository {
     Client save(Client client);
-    Optional<Client> findById(long id);
+    Optional<Client> findById(int id);
     Optional<Client> findByEmail(String email);
     boolean existsByEmail(String email);
     List<Client> findAll();

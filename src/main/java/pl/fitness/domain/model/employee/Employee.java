@@ -3,7 +3,7 @@ package pl.fitness.domain.model.employee;
 import pl.fitness.domain.model.Person;
 
 public class Employee extends Person {
-    private final Long id;
+    private final Integer id;
 
     public Employee(
             String firstName,
@@ -19,13 +19,13 @@ public class Employee extends Person {
             String lastName,
             String email,
             String password,
-            Long id
+            Integer id
     ) {
         super(firstName, lastName, email, password);
         this.id = id;
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 }

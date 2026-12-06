@@ -40,7 +40,7 @@ public class AuthService implements AuthUseCase {
     }
 
     @Override
-    public Employee loginEmployee(long id, String password) {
+    public Employee loginEmployee(int id, String password) {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException("Nieprawidłowe dane logowania"));
 

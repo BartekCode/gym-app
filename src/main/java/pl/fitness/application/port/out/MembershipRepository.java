@@ -7,6 +7,6 @@ import java.util.Optional;
 
 public interface MembershipRepository {
     Membership save(Membership membership);
-    Optional<Membership> findCurrentByClientId(long clientId);
-    List<Membership> findAllByClientId(long clientId);
+    Optional<Membership> findCurrentByClientId(int clientId);
+    List<Membership> findAllByClientId(int clientId);
 }

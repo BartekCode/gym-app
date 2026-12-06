@@ -10,8 +10,8 @@ import java.util.Map;
 
 public class InMemoryAccessRepository implements AccessRepository {
 
-    private final Map<Long, AccessEntry> entries = new HashMap<>();
-    private long sequence = 0L;
+    private final Map<Integer, AccessEntry> entries = new HashMap<>();
+    private int sequence = 0;
 
     @Override
     public AccessEntry save(AccessEntry entry) {
@@ -28,7 +28,7 @@ public class InMemoryAccessRepository implements AccessRepository {
     }
 
     @Override
-    public List<AccessEntry> findAllByClientId(long clientId) {
+    public List<AccessEntry> findAllByClientId(int clientId) {
         return entries.values()
                 .stream()
                 .filter((AccessEntry entry) -> entry.clientId() == clientId)
@@ -36,7 +36,7 @@ public class InMemoryAccessRepository implements AccessRepository {
                 .toList();
     }
 
-    private long shouldBe3Argument(Long id){
+    private int shouldBe3Argument(Integer id){
         if (id == null) {
             return  ++sequence;
         } else {

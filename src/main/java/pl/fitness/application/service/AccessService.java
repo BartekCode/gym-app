@@ -32,7 +32,7 @@ public class AccessService implements AccessUseCase {
     }
 
     @Override
-    public boolean registerEntry(long clientId) {
+    public boolean registerEntry(int clientId) {
         Client client = findClient(clientId);
         LocalDateTime now = LocalDateTime.now();
         LocalDate date = now.toLocalDate();
@@ -64,7 +64,7 @@ public class AccessService implements AccessUseCase {
     }
 
     @Override
-    public boolean canEnter(long clientId) {
+    public boolean canEnter(int clientId) {
         Client client = findClient(clientId);
         return client.isActive()
                 && membershipRepository.findCurrentByClientId(clientId)
@@ -73,7 +73,7 @@ public class AccessService implements AccessUseCase {
     }
 
     @Override
-    public List<AccessEntryView> findAccessHistory(long clientId) {
+    public List<AccessEntryView> findAccessHistory(int clientId) {
         return accessRepository.findAllByClientId(clientId)
                 .stream()
                 .map(entry -> new AccessEntryView(
@@ -85,7 +85,7 @@ public class AccessService implements AccessUseCase {
                 .toList();
     }
 
-    private Client findClient(long clientId) {
+    private Client findClient(int clientId) {
         return clientRepository.findById(clientId)
                 .orElseThrow(() -> new ClientNotFoundException());
     }

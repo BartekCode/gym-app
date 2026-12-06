@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface AccessRepository {
     AccessEntry save(AccessEntry accessEntry);
-    List<AccessEntry> findAllByClientId(long clientId);
+    List<AccessEntry> findAllByClientId(int clientId);
 }

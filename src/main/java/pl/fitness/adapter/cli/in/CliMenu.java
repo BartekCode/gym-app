@@ -74,7 +74,7 @@ public class CliMenu extends Menu {
 
     private void loginEmployee() {
         System.out.print("Podaj ID pracownika: ");
-        long id = Long.parseLong(scanner.nextLine().strip());
+        int id = Integer.parseInt(scanner.nextLine().strip());
 
         System.out.print("Podaj hasło: ");
         String password = scanner.nextLine();

@@ -33,7 +33,7 @@ public class AccessCliController {
         findAccessHistory(readClientId());
     }
 
-    public void findAccessHistory(long clientId) {
+    public void findAccessHistory(int clientId) {
         for (AccessEntryView entry : accessUseCase.findAccessHistory(clientId)) {
             String status;
             if (entry.granted()) {
@@ -42,8 +42,8 @@ public class AccessCliController {
                 status = "ODMOWA";
             }
 
-            System.out.printf("%s | %s | %s%n",
-                    entry.id(), entry.attemptedAt(), status);
+            System.out.println(String.format("%s | %s | %s%n",
+                    entry.id(), entry.attemptedAt(), status));
         }
     }
 
@@ -51,7 +51,7 @@ public class AccessCliController {
         canEnter(readClientId());
     }
 
-    public void canEnter(long clientId) {
+    public void canEnter(int clientId) {
         boolean granted = accessUseCase.canEnter(clientId);
 
         if (granted) {
@@ -61,8 +61,8 @@ public class AccessCliController {
         }
     }
 
-    private long readClientId() {
+    private int readClientId() {
         System.out.print("Podaj ID klienta: ");
-        return Long.parseLong(scanner.nextLine().strip());
+        return Integer.parseInt(scanner.nextLine().strip());
     }
 }

@@ -11,12 +11,12 @@ import java.util.List;
 
 public interface MembershipUseCase {
     void purchase(PurchaseMembership command);
-    void confirmPayment(long clientId);
-    void extend(long clientId, PaymentMethod paymentMethod);
+    void confirmPayment(int clientId);
+    void extend(int clientId, PaymentMethod paymentMethod);
     List<MembershipPlanView> findAllMembershipPlans();
-    MembershipDetails findMembershipByClientId(long clientId);
-    List<PaymentView> findPaymentsByClientId(long clientId);
-    BigDecimal cancelMembership(long clientId);
-    void cancelPayment(long clientId);
-    List<MembershipDetails> findMembershipHistory(long clientId);
+    MembershipDetails findMembershipByClientId(int clientId);
+    List<PaymentView> findPaymentsByClientId(int clientId);
+    BigDecimal cancelMembership(int clientId);
+    void cancelPayment(int clientId);
+    List<MembershipDetails> findMembershipHistory(int clientId);
 }

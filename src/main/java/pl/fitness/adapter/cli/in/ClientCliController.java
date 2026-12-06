@@ -40,7 +40,7 @@ public class ClientCliController {
                 password
         );
 
-        long clientId = clientUseCase.register(command);
+        int clientId = clientUseCase.register(command);
 
         System.out.println("Zarejestrowano klienta. ID: " + clientId);
     }
@@ -65,16 +65,16 @@ public class ClientCliController {
         System.out.println("Dezaktywowano klienta");
     }
 
-    private long readClientId() {
+    private int readClientId() {
         System.out.print("Podaj ID klienta: ");
-        return Long.parseLong(scanner.nextLine());
+        return Integer.parseInt(scanner.nextLine());
     }
 
     public void update() {
         update(readClientId());
     }
 
-    public void update(long clientId) {
+    public void update(int clientId) {
         System.out.print("Podaj nowe imię: ");
         String firstName = scanner.nextLine();
 
@@ -92,8 +92,7 @@ public class ClientCliController {
     }
 
     public void findAll() {
-        List<ClientDetails> clients =
-                new ArrayList<>(clientUseCase.findAll());
+        ClientDetails[] clients = clientUseCase.findAll().toArray(new ClientDetails[0]);
 
         System.out.println("Wybierz sposób sortowania:");
         System.out.println("1. Według ID");
@@ -102,25 +101,26 @@ public class ClientCliController {
         String option = scanner.nextLine();
 
         if (option.equals("1")) {
-            Collections.sort(clients);
+            Arrays.sort(clients);
         } else if (option.equals("2")) {
-            Comparator<ClientDetails> comparator =
-                    (a, b) -> a.lastName().compareToIgnoreCase(b.lastName());
+            Comparator<ClientDetails> comparator = (a, b) -> a.lastName().compareToIgnoreCase(b.lastName());
 
-            Collections.sort(clients, comparator);
+            Arrays.sort(clients, comparator);
         } else {
             System.out.println("Niepoprawna opcja");
             return;
         }
 
-        clients.forEach(client -> printClient(client));
+        for (ClientDetails client : clients) {
+            printClient(client);
+        }
     }
 
     public void findById() {
         findById(readClientId());
     }
 
-    public void findById(long clientId) {
+    public void findById(int clientId) {
         printClient(clientUseCase.findById(clientId));
     }
 

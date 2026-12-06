@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record MembershipDetails(
-        long id,
+        int id,
         MembershipType membershipType,
         MembershipStatus membershipStatus,
         BigDecimal price,

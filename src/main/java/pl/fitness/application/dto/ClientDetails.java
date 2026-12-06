@@ -3,7 +3,7 @@ package pl.fitness.application.dto;
 import pl.fitness.domain.model.client.ClientStatus;
 
 public record ClientDetails(
-        Long id,
+        Integer id,
         String firstName,
         String lastName,
         String email,
@@ -20,6 +20,6 @@ public record ClientDetails(
 
     @Override
     public int compareTo(ClientDetails o) {
-        return Long.compare(this.id, o.id);
+        return Integer.compare(this.id, o.id);
     }
 }

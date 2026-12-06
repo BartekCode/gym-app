@@ -67,14 +67,14 @@ public class MembershipService implements MembershipUseCase {
     }
 
     @Override
-    public void confirmPayment(long clientId) {
+    public void confirmPayment(int clientId) {
         Membership membership = getMembership(clientId);
         membership.confirmPayment(LocalDate.now());
         membershipRepository.save(membership);
     }
 
     @Override
-    public void extend(long clientId, PaymentMethod paymentMethod) {
+    public void extend(int clientId, PaymentMethod paymentMethod) {
         Membership membership = getMembership(clientId);
 
         membership.requestExtension(
@@ -86,7 +86,7 @@ public class MembershipService implements MembershipUseCase {
     }
 
     @Override
-    public BigDecimal cancelMembership(long clientId) {
+    public BigDecimal cancelMembership(int clientId) {
         Membership membership = getMembership(clientId);
 
         BigDecimal refundAmount = membership.cancel();
@@ -97,7 +97,7 @@ public class MembershipService implements MembershipUseCase {
     }
 
     @Override
-    public void cancelPayment(long clientId) {
+    public void cancelPayment(int clientId) {
         Membership membership = getMembership(clientId);
 
         membership.cancelPayment();
@@ -113,12 +113,12 @@ public class MembershipService implements MembershipUseCase {
     }
 
     @Override
-    public MembershipDetails findMembershipByClientId(long clientId) {
+    public MembershipDetails findMembershipByClientId(int clientId) {
         return toMembershipDetails(getMembership(clientId));
     }
 
     @Override
-    public List<MembershipDetails> findMembershipHistory(long clientId) {
+    public List<MembershipDetails> findMembershipHistory(int clientId) {
         findClient(clientId);
 
         return membershipRepository.findAllByClientId(clientId)
@@ -129,7 +129,7 @@ public class MembershipService implements MembershipUseCase {
 
 
     @Override
-    public List<PaymentView> findPaymentsByClientId(long clientId) {
+    public List<PaymentView> findPaymentsByClientId(int clientId) {
         List<PaymentView> payments = new ArrayList<>();
 
         for (Membership membership : membershipRepository.findAllByClientId(clientId)) {
@@ -141,12 +141,12 @@ public class MembershipService implements MembershipUseCase {
         return payments;
     }
 
-    private Client findClient(Long clientId) {
+    private Client findClient(Integer clientId) {
         return clientRepository.findById(clientId)
                 .orElseThrow(() -> new ClientNotFoundException());
     }
 
-    private Membership getMembership(Long clientId) {
+    private Membership getMembership(Integer clientId) {
         return membershipRepository.findCurrentByClientId(clientId)
                 .orElseThrow(() -> new IllegalStateException("Klient nie posiada aktualnego karnetu"));
     }

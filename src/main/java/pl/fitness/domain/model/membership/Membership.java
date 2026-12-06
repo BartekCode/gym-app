@@ -11,15 +11,15 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Membership {
-    private final Long id;
-    private final Long clientId;
+    private final Integer id;
+    private final Integer clientId;
     private final MembershipPlan membershipPlan;
     private MembershipStatus membershipStatus;
     private LocalDate validFrom;
     private LocalDate validUntil;
     private final List<Payment> payments;
 
-    public Membership(Long clientId, MembershipPlan membershipPlan) {
+    public Membership(Integer clientId, MembershipPlan membershipPlan) {
         this.id = null;
         this.clientId = clientId;
         this.membershipPlan = membershipPlan;
@@ -28,8 +28,8 @@ public class Membership {
     }
 
     public Membership(
-            Long id,
-            Long clientId,
+            Integer id,
+            Integer clientId,
             MembershipPlan membershipPlan,
             MembershipStatus membershipStatus,
             LocalDate validFrom,
@@ -46,11 +46,11 @@ public class Membership {
 
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public Long getClientId() {
+    public Integer getClientId() {
         return clientId;
     }
 

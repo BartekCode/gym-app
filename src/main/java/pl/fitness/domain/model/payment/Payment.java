@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Payment {
-    private Long id;
+    private Integer id;
     private final BigDecimal amount;
     private final PaymentMethod method;
     private PaymentStatus status;
@@ -21,7 +21,7 @@ public class Payment {
         this.status = PaymentStatus.PENDING;
     }
 
-    public Payment(Long id, BigDecimal amount, PaymentMethod method, LocalDateTime createdAt, PaymentStatus status, boolean applied, BigDecimal refundedAmount) {
+    public Payment(Integer id, BigDecimal amount, PaymentMethod method, LocalDateTime createdAt, PaymentStatus status, boolean applied, BigDecimal refundedAmount) {
         this.amount = amount;
         this.method = method;
         this.createdAt = createdAt;
@@ -35,7 +35,7 @@ public class Payment {
         return refundedAmount;
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 

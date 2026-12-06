@@ -5,7 +5,7 @@ import pl.fitness.application.dto.AccessEntryView;
 import java.util.List;
 
 public interface AccessUseCase {
-    boolean canEnter(long clientId);
-    boolean registerEntry(long clientId);
-    List<AccessEntryView> findAccessHistory(long clientId);
+    boolean canEnter(int clientId);
+    boolean registerEntry(int clientId);
+    List<AccessEntryView> findAccessHistory(int clientId);
 }

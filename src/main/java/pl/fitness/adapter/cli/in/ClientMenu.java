@@ -63,7 +63,7 @@ public class ClientMenu extends Menu {
     }
 
     private void thisShouldHaveBeenASwitch(String option) {
-        long clientId = client.getId();
+        int clientId = client.getId();
 
         if ("1".equals(option)) {
             clientController.findById(clientId);

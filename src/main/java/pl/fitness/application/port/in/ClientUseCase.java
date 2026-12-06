@@ -7,13 +7,13 @@ import pl.fitness.application.dto.UpdateClient;
 import java.util.List;
 
 public interface ClientUseCase {
-    long register(RegisterClient registerClient);
-    void activate(long clientId);
-    void block(long clientId);
-    void unblock(long clientId);
-    void deactivate(long clientId);
+    int register(RegisterClient registerClient);
+    void activate(int clientId);
+    void block(int clientId);
+    void unblock(int clientId);
+    void deactivate(int clientId);
     void update(UpdateClient command);
     List<ClientDetails> findAll();
-    ClientDetails findById(long clientId);
+    ClientDetails findById(int clientId);
     List<ClientDetails> search(String query);
 }

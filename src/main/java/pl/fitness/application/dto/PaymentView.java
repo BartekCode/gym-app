@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record PaymentView(
-        Long id,
+        Integer id,
         BigDecimal amount,
         PaymentMethod paymentMethod,
         PaymentStatus paymentStatus,

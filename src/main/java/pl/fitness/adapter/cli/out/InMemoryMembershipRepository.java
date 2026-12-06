@@ -8,14 +8,14 @@ import pl.fitness.domain.model.payment.Payment;
 import java.util.*;
 
 public class InMemoryMembershipRepository implements MembershipRepository {
-    private final Map<Long, Membership> memberships = new HashMap<>();
-    private long membershipSequence = 0L;
-    private long paymentSequence = 0L;
+    private final Map<Integer, Membership> memberships = new HashMap<>();
+    private int membershipSequence = 0;
+    private int paymentSequence = 0;
 
     @Override
     public Membership save(Membership membership) {
 
-        Long membershipId;
+        Integer membershipId;
         if (membership.getId() == null) {
             membershipId = ++membershipSequence;
         } else {
@@ -42,7 +42,7 @@ public class InMemoryMembershipRepository implements MembershipRepository {
     }
 
     @Override
-    public Optional<Membership> findCurrentByClientId(long clientId) {
+    public Optional<Membership> findCurrentByClientId(int clientId) {
         return memberships.values()
                 .stream()
                 .filter((Membership membership) -> membership.getClientId() == clientId)
@@ -52,7 +52,7 @@ public class InMemoryMembershipRepository implements MembershipRepository {
     }
 
     @Override
-    public List<Membership> findAllByClientId(long clientId) {
+    public List<Membership> findAllByClientId(int clientId) {
         return memberships.values()
                 .stream()
                 .filter((Membership membership) -> membership.getClientId() == clientId)

@@ -1,7 +1,7 @@
 package pl.fitness.application.dto;
 
 public record UpdateClient(
-        Long clientId,
+        Integer clientId,
         String firstName,
         String lastName,
         String email

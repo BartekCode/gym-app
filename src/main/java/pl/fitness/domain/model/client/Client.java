@@ -3,7 +3,7 @@ package pl.fitness.domain.model.client;
 import pl.fitness.domain.model.Person;
 
 public class Client extends Person {
-    private Long id;
+    private Integer id;
     private ClientStatus clientStatus;
 
     public Client(String firstName, String lastName, String email, String password) {
@@ -11,13 +11,13 @@ public class Client extends Person {
         this.clientStatus = ClientStatus.INACTIVE;
     }
 
-    public Client(String firstName, String lastName, String email, String password, Long id, ClientStatus clientStatus) {
+    public Client(String firstName, String lastName, String email, String password, Integer id, ClientStatus clientStatus) {
         super(firstName, lastName, email, password);
         this.id = id;
         this.clientStatus = clientStatus;
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 

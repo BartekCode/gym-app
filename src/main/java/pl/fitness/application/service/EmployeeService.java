@@ -13,8 +13,8 @@ public class EmployeeService implements EmployeeUseCase {
     }
 
     @Override
-    public long register(RegisterEmployee command) {
-        String email = command.email()
+    public int register(RegisterEmployee registerEmployee) {
+        String email = registerEmployee.email()
                 .strip()
                 .toLowerCase();
 
@@ -23,10 +23,10 @@ public class EmployeeService implements EmployeeUseCase {
         }
 
         Employee employee = new Employee(
-                command.firstName(),
-                command.lastName(),
+                registerEmployee.firstName(),
+                registerEmployee.lastName(),
                 email,
-                command.password()
+                registerEmployee.password()
         );
 
         Employee savedEmployee = employeeRepository.save(employee);

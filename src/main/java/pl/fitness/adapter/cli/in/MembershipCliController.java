@@ -26,7 +26,7 @@ public class MembershipCliController {
         this.membershipUseCase = membershipUseCase;
     }
 
-    public void purchase(long clientId) {
+    public void purchase(int clientId) {
         System.out.println("Wybierz rodzaj karnetu:");
 
         for (MembershipType type : MembershipType.values()) {
@@ -55,7 +55,7 @@ public class MembershipCliController {
     }
 
     public void confirmPayment() {
-        long clientId = readClientId();
+        int clientId = readClientId();
 
         PaymentView payment = membershipUseCase
                 .findPaymentsByClientId(clientId)
@@ -64,7 +64,7 @@ public class MembershipCliController {
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("Brak oczekującej płatności"));
 
-        System.out.printf("""
+        System.out.println(String.format("""
             ===== POTWIERDZENIE PŁATNOŚCI =====
             ID płatności: %s
             Kwota do zapłaty: %.2f PLN
@@ -74,11 +74,13 @@ public class MembershipCliController {
                 payment.id(),
                 payment.amount(),
                 payment.paymentMethod(),
-                payment.paymentStatus());
+                payment.paymentStatus()));
 
         System.out.print("Czy otrzymano pełną kwotę? (T/N): ");
 
-        if (!"T".equalsIgnoreCase(scanner.nextLine().strip())) {
+        String answer = scanner.nextLine().strip();
+
+        if (!"T".equals(answer) && !"t".equals(answer)) {
             System.out.println("Nie potwierdzono płatności");
             return;
         }
@@ -88,7 +90,7 @@ public class MembershipCliController {
         System.out.println("Potwierdzono i rozliczono płatność");
     }
 
-    public void extend(long clientId) {
+    public void extend(int clientId) {
         System.out.println("Wybierz metodę płatności:");
 
         for (PaymentMethod method : PaymentMethod.values()) {
@@ -104,9 +106,9 @@ public class MembershipCliController {
         System.out.println("Oczekiwanie na płatność za przedłużenie");
     }
 
-    private long readClientId() {
+    private int readClientId() {
         System.out.print("Podaj ID klienta: ");
-        return Long.parseLong(scanner.nextLine().strip());
+        return Integer.parseInt(scanner.nextLine().strip());
     }
 
     public void findAllMembershipPlans() {
@@ -118,7 +120,7 @@ public class MembershipCliController {
         findMembershipByClientId(readClientId());
     }
 
-    public void findMembershipByClientId(long clientId) {
+    public void findMembershipByClientId(int clientId) {
         MembershipDetails membership = membershipUseCase.findMembershipByClientId(clientId);
         System.out.println(membership);
     }
@@ -127,7 +129,7 @@ public class MembershipCliController {
         findPaymentsByClientId(readClientId());
     }
 
-    public void findPaymentsByClientId(long clientId) {
+    public void findPaymentsByClientId(int clientId) {
         List<PaymentView> payments =
                 membershipUseCase.findPaymentsByClientId(clientId);
 
@@ -141,13 +143,13 @@ public class MembershipCliController {
         payments.forEach(payment -> System.out.println(payment));
     }
 
-    public void cancelMembership(long clientId) {
+    public void cancelMembership(int clientId) {
         BigDecimal refundAmount = membershipUseCase.cancelMembership(clientId);
         System.out.println("Karnet został anulowany");
         System.out.println("Naliczony zwrot: " + refundAmount + " PLN");
     }
 
-    public void cancelPayment(long clientId) {
+    public void cancelPayment(int clientId) {
         membershipUseCase.cancelPayment(clientId);
         System.out.println("Płatność została anulowana");
     }
@@ -156,7 +158,7 @@ public class MembershipCliController {
         findMembershipHistory(readClientId());
     }
 
-    public void findMembershipHistory(long clientId) {
+    public void findMembershipHistory(int clientId) {
         List<MembershipDetails> history = membershipUseCase.findMembershipHistory(clientId);
 
         if (history.isEmpty()) {

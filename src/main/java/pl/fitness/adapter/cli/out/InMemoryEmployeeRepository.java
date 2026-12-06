@@ -9,8 +9,8 @@ import java.util.Optional;
 
 public class InMemoryEmployeeRepository implements EmployeeRepository {
 
-    private final Map<Long, Employee> employees = new HashMap<>();
-    private long sequence = 0;
+    private final Map<Integer, Employee> employees = new HashMap<>();
+    private int sequence = 0;
 
     @Override
     public Employee save(Employee employee) {
@@ -29,7 +29,7 @@ public class InMemoryEmployeeRepository implements EmployeeRepository {
     }
 
     @Override
-    public Optional<Employee> findById(long id) {
+    public Optional<Employee> findById(int id) {
         return Optional.ofNullable(employees.get(id));
     }
 

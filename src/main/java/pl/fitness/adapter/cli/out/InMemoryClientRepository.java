@@ -7,8 +7,8 @@ import java.util.*;
 
 public class InMemoryClientRepository implements ClientRepository {
 
-    private final Map<Long, Client> clients = new HashMap<>();
-    private long sequence = 0L;
+    private final Map<Integer, Client> clients = new HashMap<>();
+    private int sequence = 0;
 
     @Override
     public Client save(Client client) {
@@ -29,7 +29,7 @@ public class InMemoryClientRepository implements ClientRepository {
     }
 
     @Override
-    public Optional<Client> findById(long id) {
+    public Optional<Client> findById(int id) {
         return Optional.ofNullable(clients.get(id));
     }
 

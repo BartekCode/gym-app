@@ -18,7 +18,7 @@ public class ClientService implements ClientUseCase {
     }
 
     @Override
-    public long register(RegisterClient command) {
+    public int register(RegisterClient command) {
         String email = command.email()
                 .strip()
                 .toLowerCase();
@@ -40,34 +40,34 @@ public class ClientService implements ClientUseCase {
     }
 
     @Override
-    public void activate(long clientId) {
+    public void activate(int clientId) {
         Client client = findClient(clientId);
         client.activate();
         clientRepository.save(client);
     }
 
     @Override
-    public void block(long clientId) {
+    public void block(int clientId) {
         Client client = findClient(clientId);
         client.block();
         clientRepository.save(client);
     }
 
     @Override
-    public void unblock(long clientId) {
+    public void unblock(int clientId) {
         Client client = findClient(clientId);
         client.unblock();
         clientRepository.save(client);
     }
 
     @Override
-    public void deactivate(long clientId) {
+    public void deactivate(int clientId) {
         Client client = findClient(clientId);
         client.deactivate();
         clientRepository.save(client);
     }
 
-    private Client findClient(Long clientId) {
+    private Client findClient(Integer clientId) {
         return clientRepository.findById(clientId)
                 .orElseThrow(() -> new ClientNotFoundException());
     }
@@ -105,7 +105,7 @@ public class ClientService implements ClientUseCase {
     }
 
     @Override
-    public ClientDetails findById(long clientId) {
+    public ClientDetails findById(int clientId) {
         return toDetails(findClient(clientId));
     }
 

@@ -18,12 +18,12 @@ public abstract class DemoData {
     private static final String TEST_EMPLOYEE_PASSWORD = "employee123";
 
     public static void registerClients(ClientUseCase clientService) {
-        long client1 = clientService.register(new RegisterClient(
+        int client1 = clientService.register(new RegisterClient(
                 "Adam", "Nowak",
                 "adam@fitness.test", TEST_CLIENT_PASSWORD
         ));
 
-        long client2 = clientService.register(new RegisterClient(
+        int client2 = clientService.register(new RegisterClient(
                 "Anna", "Wiśniewska",
                 "anna@fitness.test", TEST_CLIENT_PASSWORD
         ));
@@ -33,7 +33,7 @@ public abstract class DemoData {
                 "piotr@fitness.test", TEST_CLIENT_PASSWORD
         ));
 
-        long client4 = clientService.register(new RegisterClient(
+        int client4 = clientService.register(new RegisterClient(
                 "Katarzyna", "Wójcik",
                 "katarzyna@fitness.test", TEST_CLIENT_PASSWORD
         ));
@@ -61,12 +61,12 @@ public abstract class DemoData {
     public static void verifyEquality() {
         Client client1 = new Client(
                 "Adam", "Nowak", "adam@fitness.test",
-                TEST_CLIENT_PASSWORD, 1L, ClientStatus.ACTIVE
+                TEST_CLIENT_PASSWORD, 1, ClientStatus.ACTIVE
         );
 
         Client client2 = new Client(
                 "Adam", "Nowak", "adam@fitness.test",
-                TEST_CLIENT_PASSWORD, 1L, ClientStatus.ACTIVE
+                TEST_CLIENT_PASSWORD, 1, ClientStatus.ACTIVE
         );
 
         if (!client1.equals(client2)) {
@@ -81,11 +81,11 @@ public abstract class DemoData {
 
     public static void testClientFlow(ClientUseCase clientService) {
         clientService.update(new UpdateClient(
-                1L, "Adam", "Nowak", "adam@fitness.test"
+                1, "Adam", "Nowak", "adam@fitness.test"
         ));
 
         clientService.update(new UpdateClient(
-                2L, "Anna", "Wiśniewska", "anna@fitness.test"
+                2, "Anna", "Wiśniewska", "anna@fitness.test"
         ));
 
         clientService.findAll();
@@ -93,30 +93,30 @@ public abstract class DemoData {
 
     public static void testMembershipFlow(MembershipUseCase membershipService) {
         membershipService.purchase(new PurchaseMembership(
-                1L, MembershipType.MONTHLY, PaymentMethod.CARD
+                1, MembershipType.MONTHLY, PaymentMethod.CARD
         ));
 
         membershipService.purchase(new PurchaseMembership(
-                2L, MembershipType.YEARLY, PaymentMethod.CASH
+                2, MembershipType.YEARLY, PaymentMethod.CASH
         ));
 
-        membershipService.confirmPayment(1L);
-        membershipService.confirmPayment(2L);
+        membershipService.confirmPayment(1);
+        membershipService.confirmPayment(2);
 
-        membershipService.findMembershipByClientId(1L);
-        membershipService.findMembershipByClientId(2L);
+        membershipService.findMembershipByClientId(1);
+        membershipService.findMembershipByClientId(2);
 
-        membershipService.findPaymentsByClientId(1L);
-        membershipService.findPaymentsByClientId(2L);
+        membershipService.findPaymentsByClientId(1);
+        membershipService.findPaymentsByClientId(2);
 
         membershipService.findAllMembershipPlans();
     }
 
     public static void testAccessFlow(AccessUseCase accessService) {
-        accessService.registerEntry(1L);
-        accessService.registerEntry(2L);
+        accessService.registerEntry(1);
+        accessService.registerEntry(2);
 
-        accessService.findAccessHistory(1L);
-        accessService.findAccessHistory(2L);
+        accessService.findAccessHistory(1);
+        accessService.findAccessHistory(2);
     }
 }

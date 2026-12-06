@@ -3,14 +3,14 @@ package pl.fitness.domain.model.access;
 import java.time.LocalDateTime;
 
 public record AccessEntry(
-        Long id,
-        long clientId,
+        Integer id,
+        int clientId,
         LocalDateTime attemptedAt,
         boolean granted
 ) {
 
     public AccessEntry(
-            long clientId,
+            int clientId,
             LocalDateTime attemptedAt,
             boolean granted
     ) {
