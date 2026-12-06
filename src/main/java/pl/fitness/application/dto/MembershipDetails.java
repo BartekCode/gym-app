@@ -50,6 +50,6 @@ public record MembershipDetails(
             return "EXPIRED";
         }
 
-        return membershipStatus.name();
+        return membershipStatus.toString();
     }
 }
