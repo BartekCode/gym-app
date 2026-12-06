@@ -71,7 +71,7 @@ public class Membership {
     }
 
     public List<Payment> getPayments() {
-        return List.copyOf(payments);
+        return new ArrayList<>(payments);
     }
 
     private void activate(LocalDate activationDate) {

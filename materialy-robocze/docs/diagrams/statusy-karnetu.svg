@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="475" viewBox="0 0 1040 475" role="img" aria-labelledby="title description">
+<title id="title">Statusy karnetu</title>
+<desc id="description">Potwierdzenie płatności aktywuje karnet. Zarejestrowanie wejścia zużywa karnet jednorazowy. Karnet oczekujący lub aktywny można anulować.</desc>
+<defs>
+  <marker id="arrow" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1L9 5L1 9Z" fill="#536782"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: system-ui, 'Segoe UI', sans-serif; fill: #192a41; }
+  .title { font-size: 30px; font-weight: 720; }
+  .subtitle { font-size: 16px; fill: #455b75; }
+  .role { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; fill: inherit; }
+  .box { font-size: 20px; font-weight: 680; }
+  .detail { font-size: 14px; fill: #3c526d; }
+  .tag { font-size: 13px; font-weight: 650; fill: #415975; }
+  .edge { stroke: #536782; stroke-width: 1.8; stroke-linejoin: round; fill: none; }
+</style>
+<rect width="1040" height="475" rx="19" fill="#f3f6fb"/>
+<text x="52" y="54" class="title">Statusy karnetu</text>
+<text x="52" y="83" class="subtitle">Zmiany stanu po zapłacie, wejściu jednorazowym i anulowaniu.</text>
+<path d="M 302 173 H 396" class="edge" marker-end="url(#arrow)"/>
+<path d="M 644 173 H 738" class="edge" marker-end="url(#arrow)"/>
+<path d="M 178 224 V 304" class="edge" marker-end="url(#arrow)"/>
+<path d="M 520 224 V 354 H 302" class="edge" marker-end="url(#arrow)"/>
+<rect x="54" y="125" width="248" height="99" rx="14" fill="#fff4d8" stroke="#deb96a" stroke-width="1.5"/>
+<text x="72" y="148" class="role" fill="#694600">PENDING</text>
+<text x="72" y="174" class="box">Oczekujący</text>
+<text x="72" y="197" class="detail">Karnet kupiony, jeszcze</text>
+<text x="72" y="215" class="detail">bez potwierdzonej płatności.</text>
+<rect x="396" y="125" width="248" height="99" rx="14" fill="#e4f6ed" stroke="#9acdb2" stroke-width="1.5"/>
+<text x="414" y="148" class="role" fill="#205941">ACTIVE</text>
+<text x="414" y="174" class="box">Aktywny</text>
+<text x="414" y="197" class="detail">Daje dostęp, jeśli bieżąca</text>
+<text x="414" y="215" class="detail">data mieści się w okresie.</text>
+<rect x="738" y="125" width="248" height="99" rx="14" fill="#ffffff" stroke="#bdcbdc" stroke-width="1.5"/>
+<text x="756" y="148" class="role" fill="#405673">USED</text>
+<text x="756" y="174" class="box">Wykorzystany</text>
+<text x="756" y="197" class="detail">Jednorazowe wejście</text>
+<text x="756" y="215" class="detail">zostało już zarejestrowane.</text>
+<rect x="54" y="304" width="248" height="102" rx="14" fill="#fae9e9" stroke="#dca4a7" stroke-width="1.5"/>
+<text x="72" y="327" class="role" fill="#842e38">CANCELLED</text>
+<text x="72" y="353" class="box">Anulowany</text>
+<text x="72" y="376" class="detail">Dostęp jest zamknięty.</text>
+<text x="72" y="394" class="detail">Karnet pozostaje w historii.</text>
+<rect x="302" y="133" width="94" height="22" rx="8" fill="#f3f6fb"/><text x="349" y="148" class="tag" text-anchor="middle">zapłata</text>
+<rect x="644" y="133" width="94" height="22" rx="8" fill="#f3f6fb"/><text x="691" y="148" class="tag" text-anchor="middle">1. wejście</text>
+<text x="190" y="268" class="tag">anulowanie</text>
+<text x="411" y="342" class="tag" text-anchor="middle">anulowanie</text>
+<text x="54" y="433" class="detail">Po dacie ważności karnet traci dostęp i zachowuje status ACTIVE.</text>
+<text x="54" y="455" class="detail">Potwierdzenie płatności za przedłużenie aktualizuje okres ważności karnetu.</text>
+</svg>

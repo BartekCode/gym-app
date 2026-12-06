@@ -12,10 +12,7 @@ public record ClientDetails(
 
     @Override
     public String toString() {
-        return id + " | "
-                + firstName + " " + lastName + " | "
-                + email + " | "
-                + clientStatus;
+        return id + " | " + firstName + " " + lastName + " | " + email + " | " + clientStatus;
     }
 
     @Override

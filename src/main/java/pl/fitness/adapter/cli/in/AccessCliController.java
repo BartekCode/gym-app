@@ -42,8 +42,7 @@ public class AccessCliController {
                 status = "ODMOWA";
             }
 
-            System.out.println(String.format("%s | %s | %s%n",
-                    entry.id(), entry.attemptedAt(), status));
+            System.out.println(String.format("%s | %s | %s", entry.id(), entry.attemptedAt(), status));
         }
     }
 

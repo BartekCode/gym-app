@@ -18,14 +18,12 @@ public class ClientMenu extends Menu {
             "4. Wykup karnet",
             "5. Wyświetl mój karnet",
             "6. Przedłuż karnet",
-            "7. Zamroź karnet",
-            "8. Odmroź karnet",
-            "9. Anuluj karnet",
-            "10. Anuluj oczekującą płatność",
-            "11. Wyświetl historię płatności",
-            "12. Wyświetl historię członkostwa",
-            "13. Wyświetl historię wizyt",
-            "14. Sprawdź dostęp",
+            "7. Anuluj karnet",
+            "8. Anuluj oczekującą płatność",
+            "9. Wyświetl historię płatności",
+            "10. Wyświetl historię członkostwa",
+            "11. Wyświetl historię wizyt",
+            "12. Sprawdź dostęp",
             "0. Wyloguj się"
     };
 

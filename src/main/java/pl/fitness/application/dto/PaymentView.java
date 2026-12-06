@@ -16,13 +16,6 @@ public record PaymentView(
 
     @Override
     public String toString() {
-        return String.format(
-                "%s | %.2f PLN | %s | %s | %s",
-                id,
-                amount,
-                paymentMethod,
-                paymentStatus,
-                createdAt
-        );
+        return id + " | " + amount + " PLN | " + paymentMethod + " | " + paymentStatus + " | " + createdAt;
     }
 }

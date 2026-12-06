@@ -103,9 +103,7 @@ public class ClientCliController {
         if (option.equals("1")) {
             Arrays.sort(clients);
         } else if (option.equals("2")) {
-            Comparator<ClientDetails> comparator = (a, b) -> a.lastName().compareToIgnoreCase(b.lastName());
-
-            Arrays.sort(clients, comparator);
+            Arrays.sort(clients, new ClientLastNameComparator());
         } else {
             System.out.println("Niepoprawna opcja");
             return;

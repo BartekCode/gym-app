@@ -19,6 +19,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,7 +34,7 @@ public class MembershipService implements MembershipUseCase {
 
         this.clientRepository = clientRepository;
         this.membershipRepository = membershipRepository;
-        this.membershipPlans = Map.copyOf(membershipPlans);
+        this.membershipPlans = new HashMap<>(membershipPlans);
     }
 
     @Override
@@ -51,8 +52,7 @@ public class MembershipService implements MembershipUseCase {
                 .isPresent();
 
         if (blocksPurchase) {
-            throw new IllegalStateException(
-                    "Klient ma ważny lub zawieszony karnet albo oczekującą płatność");
+            throw new IllegalStateException("Klient ma ważny karnet albo oczekującą płatność");
         }
 
         MembershipPlan plan = membershipPlans.get(command.membershipType());

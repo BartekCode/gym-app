@@ -67,7 +67,7 @@ public class MembershipCliController {
         System.out.println(String.format("""
             ===== POTWIERDZENIE PŁATNOŚCI =====
             ID płatności: %s
-            Kwota do zapłaty: %.2f PLN
+            Kwota do zapłaty: %s PLN
             Metoda płatności: %s
             Status: %s
             """,
